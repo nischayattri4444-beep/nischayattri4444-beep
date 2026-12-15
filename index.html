@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Move Outdoors — Himalayan expeditions and mountain training</title>
+<meta name="claude:search" content="Homepage design for Move Outdoors, an artisanal adventure house in New Delhi. A living 3D topographic world of glowing contour lines fills the background, the camera climbs as you scroll while an altimeter counts from 216 m to 7,000 m, and the page tells the company's story, the hero's journey as a glowing line travelling one turning circle through twelve stages, its year-long Evolution mountain-training program, the founder, and an application form. Dark, cinematic, mango-yellow accents, resembling a premium expedition brand site.">
+<meta name="description" content="India&#x27;s first athletic outdoor education company. Himalayan expeditions, ice climbing in Ladakh, paragliding in Bir and a year of mountain athlete training.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<link rel="canonical" href="https://www.moveoutdoors.org/">
+<link rel="icon" href="img/mark.webp">
+<meta property="og:url" content="https://www.moveoutdoors.org/">
+<meta property="og:image" content="https://www.moveoutdoors.org/img/terrain-still.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Move Outdoors journal" href="https://www.moveoutdoors.org/journal/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Move Outdoors · Don't die curious">
+<meta property="og:description" content="India&#x27;s first athletic outdoor education company. Himalayan expeditions, ice climbing in Ladakh, paragliding in Bir and a year of mountain athlete training.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300..900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300..900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@300..900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"></noscript>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://www.moveoutdoors.org/#org","name":"Move Outdoors","url":"https://www.moveoutdoors.org/","slogan":"Don't die curious","email":"mail@moveoutdoors.org","telephone":"+91-81306-00281","founder":{"@type":"Person","name":"Nischay Attri"},
+  "address":{"@type":"PostalAddress","addressLocality":"Dwarka, New Delhi","addressRegion":"Delhi","addressCountry":"IN"},
+  "sameAs":["https://www.instagram.com/move_outdoors/","https://www.youtube.com/channel/UCOdVkqUopPR4JJM2K2Oq7Ow","https://www.x.com/move_outdoors","https://www.facebook.com/105923127999444"]},
+ {"@type":"Course","name":"Evolution","description":"A year-long mountain-training program: twelve months of remote coaching, two mountain meetups, and a climb of a 6,000 m and then a 7,000 m Himalayan peak.","provider":{"@id":"https://www.moveoutdoors.org/#org"}}
+]}
+</script>
+<style>
+  /* Move Outdoors — one bold idea: a living contour world you ascend while reading. Everything else quiet.
+     Display: League Spartan (the logo's own geometry), lowercase like the wordmark. Body: Manrope. Field data: JetBrains Mono. */
+  :root{
+    --ground:#121212; --grey:#333333; --grey-2:#262626; --line:rgba(246,244,239,.16);
+    --paper:#f6f4ef; --mist:rgba(246,244,239,.76); --faint:rgba(246,244,239,.5); --mango:#ffc349;
+    --display:"League Spartan","Avenir Next","Futura",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+    --gutter:clamp(20px,5vw,96px); --ease:cubic-bezier(.2,.7,.1,1);
+  }
+  *{box-sizing:border-box} html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--ground);color:var(--paper);font:400 clamp(16px,1.05vw,18px)/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,p{margin:0} a{color:inherit;text-decoration:none} img{max-width:100%;display:block} button{font:inherit;color:inherit}
+  .wrap{width:100%;max-width:1360px;margin:0 auto;padding-inline:var(--gutter)}
+  .eyebrow,.mono{font:500 11px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+  .hl{font-family:var(--display);font-weight:700;letter-spacing:-.035em;line-height:.95;text-wrap:balance}
+  .dot{color:var(--mango)}
+  #world{position:fixed;inset:0;width:100%;height:100lvh;z-index:0;display:block;background:#0b0b0b url(img/terrain-still.webp) center/cover}
+  main,footer{position:relative;z-index:1}
+  :focus-visible{outline:2px solid var(--mango);outline-offset:3px;border-radius:4px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<!-- ============ header ============ -->
+<style>
+  .bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:28px;padding:18px var(--gutter);padding-top:max(18px,env(safe-area-inset-top));transition:background .5s,backdrop-filter .5s,border-color .5s;border-bottom:1px solid transparent}
+  .bar.solid{background:rgba(14,14,14,.62);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-color:var(--line)}
+  .bar .mark{width:38px;flex:none} .bar .mark img{width:38px;height:auto}
+  .bar .links{display:flex;gap:30px;margin-left:auto}
+  .bar .links a{font:500 14px/1 var(--body);color:var(--mist);letter-spacing:.01em;transition:color .3s;position:relative}
+  .bar .links a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;background:var(--mango);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+  .bar .links a:hover{color:var(--paper)} .bar .links a:hover::after{transform:none}
+  .apply{display:inline-flex;align-items:center;gap:8px;background:var(--mango);color:#141414;font:700 14px/1 var(--body);padding:12px 20px;border-radius:999px;transition:transform .3s var(--ease),box-shadow .3s}
+  .apply:hover{transform:translateY(-1px);box-shadow:0 8px 30px -8px rgba(255,195,73,.55)}
+  .burger{display:none;background:none;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font:500 13px/1 var(--body);cursor:pointer}
+  .sheet{position:fixed;inset:0;z-index:19;background:rgba(12,12,12,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:100px var(--gutter) 60px}
+  .sheet a{font:700 clamp(40px,11vw,64px)/1.05 var(--display);letter-spacing:-.035em}
+  .sheet a:last-child{color:var(--mango)}
+  [hidden]{display:none!important}
+  @media (max-width:900px){.bar .links{display:none}.bar .apply{margin-left:auto;padding:11px 16px}.burger{display:block}}
+</style>
+<header class="bar" id="bar">
+  <a class="mark" href="#base" aria-label="Move Outdoors, back to the top"><img src="img/mark.webp" alt="" width="320" height="306"></a>
+  <nav class="links" aria-label="Sections">
+    <a href="#ethos">ethos</a>
+    <a href="evolution/index.html">evolution</a>
+    <a href="airborne/index.html">airborne</a>
+    <a href="winterdance/index.html">winterdance</a>
+    <a href="cadence/index.html">cadence</a>
+    <a href="windhorse/index.html">windhorse</a>
+    <a href="#founder">founder</a>
+    <a href="journal/index.html">journal</a>
+  </nav>
+  <a class="apply" href="#apply">apply</a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="sheet">menu</button>
+</header>
+<nav class="sheet" id="sheet" hidden aria-label="Menu">
+  <a href="#ethos">ethos</a><a href="evolution/index.html">evolution</a><a href="airborne/index.html">airborne</a><a href="winterdance/index.html">winterdance</a><a href="cadence/index.html">cadence</a><a href="windhorse/index.html">windhorse</a><a href="#founder">founder</a><a href="journal/index.html">journal</a><a href="#apply">apply</a>
+</nav>
+
+<!-- ============ altimeter ============ -->
+<style>
+  .meter{position:fixed;right:clamp(14px,2.2vw,34px);top:50%;transform:translateY(-50%);z-index:15;height:min(46vh,420px);width:54px;pointer-events:none}
+  .meter .track{position:absolute;right:0;top:0;bottom:0;width:1px;background:var(--line)}
+  .meter .tick{position:absolute;right:0;width:7px;height:1px;background:var(--faint)}
+  .meter .tick span{position:absolute;right:13px;top:-6px;font:500 9.5px/1 var(--mono);letter-spacing:.06em;color:var(--faint)}
+  .meter .fill{position:absolute;right:0;bottom:0;width:1px;height:0;background:var(--mango);box-shadow:0 0 10px rgba(255,195,73,.7)}
+  .meter .now{position:absolute;right:-4px;bottom:0;width:9px;height:9px;border-radius:50%;background:var(--mango);box-shadow:0 0 14px 2px rgba(255,195,73,.6);transform:translateY(50%)}
+  .meter .read{position:absolute;right:18px;bottom:0;transform:translateY(50%);white-space:nowrap;text-align:right;font:500 11px/1.25 var(--mono);color:var(--paper);letter-spacing:.04em}
+  .meter .read em{display:block;font-style:normal;color:var(--mango);letter-spacing:.16em;text-transform:uppercase;font-size:9.5px}
+  .meter .tick.hide span{opacity:0}
+  @media (max-width:900px){
+    .meter{top:auto;bottom:max(14px,env(safe-area-inset-bottom));right:14px;transform:none;height:auto;width:auto}
+    .meter .track,.meter .tick,.meter .fill,.meter .now{display:none}
+    .meter .read{position:static;transform:none;display:flex;gap:10px;align-items:center;background:rgba(14,14,14,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:8px 13px}
+    .meter .read em{display:inline}
+  }
+</style>
+<aside class="meter" id="meter" aria-hidden="true">
+  <div class="track"></div>
+  <div class="ticks" id="ticks"></div>
+  <div class="fill" id="fill"></div>
+  <div class="now" id="now"></div>
+  <div class="read" id="read"><span><b id="alt">216</b> m</span><em id="camp">base · new delhi</em></div>
+</aside>
+
+<main>
+<!-- ============ base: the world and the mark ============ -->
+<style>
+  .hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:110px var(--gutter) 120px;overflow:hidden}
+  .hero::before{content:"";position:absolute;left:50%;top:50%;width:min(110vw,1300px);height:min(90vh,820px);transform:translate(-50%,-52%);background:radial-gradient(closest-side,rgba(10,10,10,.72),rgba(10,10,10,.35) 55%,transparent);pointer-events:none}
+  .hero__inner{position:relative;display:grid;justify-items:center;gap:30px;text-align:center}
+  .hero h1{width:clamp(270px,40vw,600px)}
+  .hero h1 img{width:100%;height:auto;filter:drop-shadow(0 10px 40px rgba(0,0,0,.55))}
+  .hero__line{display:flex;align-items:center;gap:16px;font:500 11.5px/1 var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--mist)}
+  .hero__line i{width:34px;height:1px;background:var(--mango)}
+  .hero__foot{position:absolute;left:var(--gutter);right:var(--gutter);bottom:28px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+  .cue{display:inline-flex;flex-direction:column;align-items:center;gap:12px;color:var(--mist);font:500 11px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase}
+  .cue i{display:block;width:1px;height:44px;background:linear-gradient(var(--mango),transparent);transform-origin:top;animation:cue 2.4s var(--ease) infinite}
+  @keyframes cue{0%{transform:scaleY(0)}45%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+  .reg{position:absolute;width:14px;height:14px;opacity:.55}
+  .reg::before,.reg::after{content:"";position:absolute;background:var(--mango)}
+  .reg::before{left:6px;top:0;width:1px;height:14px}.reg::after{top:6px;left:0;width:14px;height:1px}
+  .r1{left:var(--gutter);top:100px}.r2{right:var(--gutter);top:100px}
+  /* page-load: the world surfaces first, then the mark, then its line */
+  .rise{animation:rise 1.4s var(--ease) both}
+  .rise.d1{animation-delay:.7s}.rise.d2{animation-delay:1.25s}.rise.d3{animation-delay:1.7s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+  @media (max-width:900px){.hero h1{width:min(78vw,420px)}
+    .hero__line{flex-direction:column;gap:12px;font-size:10px;letter-spacing:.22em}.hero__line i{width:24px}.hero__foot .mono:last-child{display:none}.reg{display:none}.hero__foot{justify-content:center}.hero__foot .mono:first-child{display:none}}
+</style>
+<section class="hero" id="base" data-world="0.9" data-camp="base · new delhi">
+  <span class="reg r1" aria-hidden="true"></span><span class="reg r2" aria-hidden="true"></span>
+  <div class="hero__inner">
+    <h1 class="rise d1"><img src="img/logo-on-dark.webp" srcset="img/logo-on-dark-720.webp 720w, img/logo-on-dark-1080.webp 1080w, img/logo-on-dark.webp 1400w" sizes="(max-width: 900px) 92vw, 50vw" alt="Move Outdoors. Don't die curious." width="1400" height="767" fetchpriority="high"></h1>
+    <p class="hero__line rise d2">an artisanal adventure house <i></i> new delhi, india</p>
+  </div>
+  <div class="hero__foot rise d3">
+    <span class="mono">28.58° n · 77.05° e</span>
+    <a class="cue" href="#ethos"><span>begin the ascent</span><i></i></a>
+    <span class="mono">base · 216 m</span>
+  </div>
+</section>
+
+<!-- ============ camp i: the ethos, read word by word ============ -->
+<style>
+  .ethos{position:relative;height:190vh}
+  .ethos__pin{position:sticky;top:0;height:100svh;display:grid;align-content:center;gap:34px;padding:0 var(--gutter)}
+  .ethos__pin .eyebrow{max-width:1180px;margin:0 auto;width:100%}
+  .manifesto{max-width:1180px;margin:0 auto;font:600 clamp(30px,4.4vw,68px)/1.08 var(--display);letter-spacing:-.03em;text-wrap:pretty}
+  .manifesto .w{opacity:.2;transition:opacity .5s,color .5s}
+  .manifesto .w.lit{opacity:1}
+  .manifesto .w.m{color:var(--mango)}
+  @media (max-width:900px){.ethos{height:170vh}.manifesto{font-size:clamp(28px,7.6vw,44px)}}
+</style>
+<section class="ethos" id="ethos" data-world="0.14" data-camp="camp i">
+  <div class="ethos__pin">
+    <p class="eyebrow">the ethos</p>
+    <p class="manifesto" id="manifesto">adventure is the answer to the modern human being's search for meaning. it is the most powerful, and so the most defining, experience of a human life. <span data-m>we are artisanal.</span> we craft the most significant journey you will ever undertake, and we do it with love, passion and professionalism.</p>
+  </div>
+</section>
+
+<!-- ============ camp i: what this company is ============ -->
+<style>
+  .truth{padding:clamp(90px,12vw,170px) 0 clamp(70px,9vw,130px);background:linear-gradient(180deg,rgba(14,14,14,0) 0%,rgba(14,14,14,.55) 22%,rgba(14,14,14,.55) 78%,rgba(14,14,14,0) 100%)}
+  .truth__grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(30px,6vw,110px);align-items:start}
+  .truth h2{font-size:clamp(42px,6.2vw,96px)}
+  .truth__body{display:grid;gap:22px;padding-top:12px}
+  .lead{font-size:clamp(18px,1.5vw,22px);line-height:1.55;color:var(--paper)}
+  .truth__body p:not(.lead){color:var(--mist);max-width:56ch}
+  .marks{list-style:none;margin:clamp(60px,8vw,110px) auto 0;padding-top:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .marks li{border-top:1px solid var(--line);padding:26px 28px 6px 0;display:grid;gap:12px;align-content:start}
+  .marks li + li{padding-left:28px;border-left:1px solid var(--line)}
+  .marks h3{font:700 clamp(24px,2.2vw,32px)/1 var(--display);letter-spacing:-.03em}
+  .marks p{color:var(--mist);font-size:15.5px;max-width:34ch}
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px);margin-top:clamp(50px,6vw,90px)}
+  .mode{display:grid;gap:16px;align-content:start;padding:clamp(26px,3vw,42px);border:1px solid var(--line);border-radius:22px;background:rgba(12,12,12,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .mode--athlete{border-color:rgba(255,195,73,.42);background:linear-gradient(150deg,rgba(255,195,73,.09),rgba(12,12,12,.55) 55%)}
+  .mode .mono{color:var(--mango)}
+  .mode h3{font-size:clamp(32px,3.4vw,52px)}
+  .mode p:not(.mono){color:var(--mist);max-width:48ch}
+  .mode .mode__line{margin-top:6px;padding-top:16px;border-top:1px solid var(--line);font:500 12px/1.6 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--paper)!important}
+  @media (max-width:900px){.modes{grid-template-columns:1fr}}
+  @media (max-width:900px){.truth__grid{grid-template-columns:1fr}.marks{grid-template-columns:1fr}.marks li + li{padding-left:0;border-left:0}.marks li{padding:24px 0 18px}}
+</style>
+<section class="truth" id="about" data-world="0.2" data-camp="camp i">
+  <div class="wrap truth__grid">
+    <h2 class="hl">we are not a travel company<span class="dot">.</span></h2>
+    <div class="truth__body">
+      <p class="lead">Move Outdoors is India's first athletic outdoor-education and adventure-management company, founded in New Delhi. We design training programs and mountain experiences by hand, for people who want the mountains to change them, and for organisations that want their people tested and grown.</p>
+      <p>Every program is built around the people in front of us and led by working mountaineers, including faculty of the Nehru Institute of Mountaineering. Nothing off the shelf. Nothing hidden. We work in two ways.</p>
+    </div>
+  </div>
+  <div class="wrap modes">
+    <article class="mode">
+      <p class="mono">for institutions</p>
+      <h3 class="hl">adventure management<span class="dot">.</span></h3>
+      <p>For the armed forces, companies and institutions of learning, we take on large cohorts and own the whole arc, from the first idea to the last descent. Each program is curated by hand around the organisation's needs, its people and its name, then run to the highest standard we know.</p>
+      <p class="mode__line">Transformation scales. Large cohorts. Shared commitment. Uncommon outcomes.</p>
+    </article>
+    <article class="mode mode--athlete">
+      <p class="mono">for athletes</p>
+      <h3 class="hl">artisanal programs<span class="dot">.</span></h3>
+      <p>Our own programs, Evolution first among them, are designed and coached by us for small cohorts of athletes. Never more than fifteen, so every one of them is coached, not managed.</p>
+      <p class="mode__line">Small cohorts. Personal coaching. A summit at the end.</p>
+    </article>
+  </div>
+  <ol class="wrap marks">
+    <li><span class="mono">hallmark i</span><h3>hand-built</h3><p>Designed from a blank page, whether the goal is one athlete's summit or an institution's people.</p></li>
+    <li><span class="mono">hallmark ii</span><h3>curation to execution</h3><p>One team from the first sketch to the last descent. Nothing handed off.</p></li>
+    <li><span class="mono">hallmark iii</span><h3>led from the front</h3><p>Coached by people who have stood on the summits they teach.</p></li>
+  </ol>
+</section>
+
+<!-- ============ camp ii: the journey, the hero's journey as one turning circle ============ -->
+<style>
+  .hj{position:relative;height:1200vh;background:linear-gradient(180deg,rgba(9,9,9,0) 0,rgba(9,9,9,.78) 70vh,rgba(9,9,9,.78) calc(100% - 70vh),rgba(9,9,9,0) 100%)}
+  .hj__pin{position:sticky;top:0;height:100svh;overflow:hidden}
+  .hj__svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hj .ln{fill:none;stroke:#fff3da;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+  .hj .gl{fill:none;stroke:rgba(255,160,40,.75);stroke-width:16;stroke-linecap:round;filter:blur(9px)}
+  .hj .thr{stroke:rgba(246,244,239,.2);stroke-width:1.2;stroke-dasharray:3 10}
+  .hj .tlab{fill:rgba(246,244,239,.38);font:500 13px var(--mono);letter-spacing:.3em;text-transform:uppercase}
+  .hj .st{transition:opacity .9s}
+  .hj .st .rn{fill:transparent;stroke:rgba(246,244,239,.16);stroke-width:1;font:800 64px var(--display);letter-spacing:-.04em}
+  .hj .st .nm{fill:rgba(246,244,239,.4);font:500 12px var(--mono);letter-spacing:.28em;text-transform:uppercase;transition:fill .8s}
+  .hj .st circle{fill:#0b0b0b;stroke:rgba(246,244,239,.4);stroke-width:1.4;transition:stroke .8s,fill .8s}
+  .hj .st.on circle{stroke:var(--mango);fill:#2a1d07}
+  .hj .st.on .nm{fill:var(--mango)}
+  .hj .st.on .rn{stroke:rgba(255,195,73,.35)}
+  .hj .gy path{fill:none;stroke:var(--mango);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s var(--ease);filter:drop-shadow(0 0 6px rgba(255,170,50,.7))}
+  .hj .st.near .gy path{stroke-dashoffset:0}
+  .hj .qd line{stroke:rgba(255,195,73,.45);stroke-width:1.2;stroke-dasharray:4 7}
+  .hj .qd text{font:500 10.5px var(--mono);letter-spacing:.22em;text-transform:uppercase;fill:rgba(246,244,239,.55)}
+  .hj .qd text.q{font:800 15px var(--display);letter-spacing:-.01em;text-transform:none;fill:rgba(255,195,73,.85)}
+  .hj__chap{position:absolute;left:40%;right:0;top:clamp(88px,12vh,120px);text-align:center;pointer-events:none;z-index:3;opacity:0}
+  .hj__chap b{display:block;font:500 12px/1 var(--mono);letter-spacing:.4em;text-transform:uppercase;color:var(--mango)}
+  .hj__chap span{display:block;margin-top:10px;font:800 clamp(26px,3vw,48px)/.95 var(--display);letter-spacing:-.045em;color:var(--paper)}
+  .hj__chap.go{animation:chap 3.2s var(--ease)}
+  @keyframes chap{0%{opacity:0;transform:translateY(16px);filter:blur(8px)}18%{opacity:1;transform:none;filter:none}70%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+  .hj .tip{fill:var(--mango);filter:drop-shadow(0 0 12px rgba(255,195,73,1))}
+  .hj .ring{fill:none;stroke:var(--mango);stroke-width:1.3;transform-box:fill-box;transform-origin:center;animation:hjring 2.2s var(--ease) infinite}
+  @keyframes hint{0%{transform:scaleX(0)}50%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+  @keyframes hjring{from{transform:scale(.6);opacity:.9}to{transform:scale(2.8);opacity:0}}
+  .hj .ov text{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;fill:rgba(246,244,239,.7)}
+  .hj .ov text.r{font:800 15px var(--display);letter-spacing:0;fill:var(--mango)}
+  .hj__pin::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,rgba(9,9,9,.92) 0%,rgba(9,9,9,.8) 30%,rgba(9,9,9,0) 50%);opacity:var(--veil,1);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 calc(var(--vf,0) * 70vh + 1px));mask-image:linear-gradient(180deg,transparent 0,#000 calc(var(--vf,0) * 70vh + 1px))}
+  .hj__dark{position:absolute;inset:0;background:radial-gradient(120% 90% at 60% 50%,rgba(0,0,0,.2),#000 75%);opacity:0;pointer-events:none}
+  .hj__embers{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s}
+  .hj__embers i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:var(--mango);box-shadow:0 0 10px 2px rgba(255,140,30,.8);animation:ember linear infinite}
+  @keyframes ember{0%{transform:translate(0,0) scale(1);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),-105vh) scale(.2);opacity:0}}
+  .hj__panel{position:absolute;left:var(--gutter);top:50%;transform:translateY(-50%);width:min(470px,38vw);display:grid;gap:14px;z-index:2}
+  .hj__panel .act{font:500 11px/1.4 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+  .hj__panel .num{font:500 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--mango)}
+  .hj__panel h3{font:800 clamp(40px,4.4vw,72px)/.9 var(--display);letter-spacing:-.05em}
+  .hj__panel h2{font:800 clamp(42px,4.8vw,80px)/.9 var(--display);letter-spacing:-.05em}
+  .hj__panel .ess{font:600 clamp(18px,1.5vw,23px)/1.3 var(--display);letter-spacing:-.015em;color:var(--paper);max-width:34ch}
+  .hj__panel .intro{color:var(--mist);font-size:clamp(16px,1.15vw,18px);max-width:44ch}
+  .hj__lens{display:grid;gap:0;margin:4px 0 0;border-top:1px solid var(--line)}
+  .hj__lens div{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .hj__lens dt{font:500 10.5px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mango)}
+  .hj__lens dd{margin:0;color:var(--mist);font-size:14.5px;line-height:1.5}
+  .hj__panel .myth{font:italic 500 15px/1.5 var(--body);color:rgba(246,244,239,.75)}
+  .hj__panel .myth b{font-style:normal;font:500 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-right:8px}
+  .hj__panel .hint{display:inline-flex;align-items:center;gap:14px;color:var(--mist)}
+  .hj__panel .hint i{display:block;width:56px;height:1px;background:var(--mango);transform-origin:left;animation:hint 2.4s var(--ease) infinite}
+  .hj__panel.swap{animation:hjswap .7s var(--ease)}
+  @keyframes hjswap{from{opacity:0;transform:translateY(calc(-50% + 14px));filter:blur(4px)}to{opacity:1;transform:translateY(-50%);filter:none}}
+  .hj__end{position:absolute;left:var(--gutter);top:50%;transform:translateY(-50%);width:min(440px,34vw);display:grid;gap:16px;opacity:0;transition:opacity 1s;pointer-events:none;z-index:2}
+  .hj__end.on{opacity:1}
+  .hj__end h3{font:800 clamp(40px,4.4vw,72px)/.9 var(--display);letter-spacing:-.05em}
+  .hj__end h3 span{color:var(--mango)}
+  .hj__end p{color:var(--mist);font-size:clamp(14px,1.05vw,16.5px)}
+  .hj__end .again{font:500 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--mango)}
+  .hj__prog{position:absolute;left:var(--gutter);right:calc(var(--gutter) + 70px);bottom:max(26px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:18px;z-index:2}
+  .hj__prog .bar2{flex:1;height:1px;background:var(--line);position:relative}
+  .hj__prog .bar2 b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--mango);box-shadow:0 0 8px rgba(255,195,73,.7)}
+  .hj__prog #hjcount{color:var(--paper);min-width:7ch}
+  .hj__list{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media (max-width:900px){
+    .hj__panel{top:auto;bottom:62px;transform:none;width:auto;right:var(--gutter);gap:8px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:rgba(8,8,8,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+    .hj__panel.swap{animation:hjswapm .6s var(--ease)}
+    @keyframes hjswapm{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+    .hj .st .nm{font-size:17px}
+    .hj__chap{left:0;top:76px;bottom:auto}
+    .hj .st .rn{display:none}
+    .hj__panel h3{font-size:34px} .hj__panel h2{font-size:34px}
+    .hj__panel .ess{font-size:16px}
+    .hj__panel .intro{font-size:14.5px}
+    .hj__lens div{grid-template-columns:78px minmax(0,1fr);gap:10px;padding:6px 0}
+    .hj__lens dt{font-size:9.5px} .hj__lens dd{font-size:12.5px;line-height:1.4}
+    .hj__panel .myth{font-size:12.5px}
+    .hj__prog{right:var(--gutter);bottom:max(26px,env(safe-area-inset-bottom))}
+    .hj__pin::after{background:linear-gradient(0deg,rgba(9,9,9,.9) 0%,rgba(9,9,9,.6) 45%,rgba(9,9,9,0) 62%)}
+    .hj__end{top:auto;bottom:62px;transform:none;width:auto;right:var(--gutter);gap:10px}
+    .hj__end h3{font-size:34px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hj{height:auto}.hj__pin{position:relative;height:auto;min-height:100svh}
+    .hj__list{position:static;width:auto;height:auto;clip:auto;padding:0 var(--gutter) 60px;color:var(--mist)}
+    .hj .ring,.hj__embers i{animation:none}
+  }
+</style>
+<section class="hj" id="journey" data-world="0.22" data-camp="camp ii" aria-labelledby="journey-h">
+  <div class="hj__pin">
+    <svg class="hj__svg" id="hjsvg" aria-hidden="true">
+      <g id="hjcam">
+        <line class="thr" id="hjthr"/><line class="thr" id="hjax"/><text class="tlab" id="hjab">the abyss</text>
+        <text class="tlab" id="hjk">the known world</text><text class="tlab" id="hju">the unknown</text>
+        <g id="hjstages"></g>
+        <path class="gl" id="hjgl"/><path class="ln" id="hjln"/>
+        <circle class="ring" id="hjring" r="10"/><circle class="tip" id="hjtip" r="5.5"/><circle class="tip" id="hjorb" r="5" opacity="0"/>
+      </g>
+      <g class="ov" id="hjov" opacity="0"></g>
+    </svg>
+    <div class="hj__dark" id="hjdark"></div>
+    <div class="hj__embers" id="hjemb"></div>
+    <div class="hj__chap" id="hjchap" aria-hidden="true"><b></b><span></span></div>
+    <div class="hj__panel" id="hjpanel"></div>
+    <div class="hj__end" id="hjend" aria-hidden="true">
+      <p class="again">the circle closes</p>
+      <h3>and opens <span>again.</span></h3>
+      <p>Every return becomes a new ordinary world, one turn higher. The phoenix does not rise once. This is the oldest story humans tell, and the reason we learn, grow, break boundaries and think past the edge of the map. It is why Move Outdoors exists.</p>
+      <p class="again">and the journey begins again</p>
+    </div>
+    <div class="hj__prog mono" aria-hidden="true"><span id="hjcount">the call</span><span class="bar2"><b id="hjfill"></b></span><span>the hero's journey</span></div>
+    <ol class="hj__list" id="hjlist" aria-label="The twelve stages of the hero's journey"></ol>
+  </div>
+</section>
+<script>
+(function () {
+  /* the twelve stages: angle on the circle (0 = the top, clockwise), act, name, essence, the four lenses, and a myth */
+  var ACTS = ["part i \u00b7 departure \u00b7 the known world", "part ii \u00b7 initiation \u00b7 the descent", "part iii \u00b7 transformation \u00b7 the rise", "part iv \u00b7 return \u00b7 the known world, changed"];
+  var S = [
+    [
+    0,
+    0,
+    "the ordinary world",
+    "A life arranged for comfort. Everything works, and something is missing.",
+    "Kept warm, fed and unchallenged, the body quietly loses what it does not use.",
+    "A low hum of restlessness that the mind learns to ignore.",
+    "Thoreau: the mass of men lead lives of quiet desperation.",
+    "Before any adventure, this is where you live: safe, routine, unaware of what you could become.",
+    "",
+    "M-46 0H46 M-30 0V-28L-15 -42L0 -28V0 M-20 0V-14H-10V0 M4 0V-20H24V0 M8 -12H20 M-60 0H-50 M50 0H60"
+    ],
+    [
+    26,
+    0,
+    "the call",
+    "Something breaks the routine: a peak's name, a photograph, a question you cannot unhear.",
+    "The heart quickens at the thought alone. Adrenaline before a single step.",
+    "Curiosity and fear arrive together. Both mean it matters.",
+    "Campbell: destiny summons the hero away from the familiar.",
+    "The moment an adventure chooses you: a summit you cannot stop thinking about, a course you keep reopening.",
+    "Siddhartha sees age, sickness and death outside the palace walls.",
+    "M-46 0L-14 -40L2 -20L12 -30L46 0 M-6 -58A10 10 0 0 1 6 -58 M-14 -66A22 22 0 0 1 14 -66 M-22 -74A34 34 0 0 1 22 -74"
+    ],
+    [
+    50,
+    0,
+    "the refusal",
+    "Every reason to stay appears at once. Not now. Not me. Maybe next year.",
+    "The freeze response: shoulders tighten, sleep shortens, the body braces against a choice.",
+    "The ego defends the known self. Excuses wear the clothes of logic.",
+    "Kierkegaard named it anxiety: the dizziness of freedom.",
+    "Every adventurer meets it. The excuses are the first summit, and most people never climb past them.",
+    "Arjuna lowers his bow at Kurukshetra and will not fight.",
+    "M-40 0V-48H-4V0 M-40 -32H-4 M-40 -16H-4 M-22 -48V-32 M-30 -32V-16 M-14 -16V0 M34 -28H10 M17 -35L10 -28L17 -21"
+    ],
+    [
+    70,
+    0,
+    "the mentor",
+    "Someone who has been there hands you a map, a method and borrowed belief.",
+    "Training begins. Load, recover, adapt: the body learns it can be rebuilt.",
+    "Trust replaces doubt, one honest session at a time.",
+    "Socrates called himself a midwife: the teacher helps you deliver what is already yours.",
+    "A coach, a guide, a rope leader: someone who has been where you are going and shows you how to prepare.",
+    "Krishna speaks, and the Gita begins.",
+    "M0 0V-30 M-9 -30H9 M-6 -30C-14 -42 -4 -52 0 -64C4 -52 14 -42 6 -30 M-22 -50L-30 -56 M22 -50L30 -56 M-24 -34H-34 M24 -34H34"
+    ],
+    [
+    90,
+    0,
+    "the threshold",
+    "The road ends. From here on, the mountain sets the terms.",
+    "First nights above 3,500 m: the heart races, breathing deepens, sleep turns light.",
+    "Commitment. The decision is no longer a thought; it is a place you stand.",
+    "Some lines, once crossed, change the one who crossed them. Caesar called his the Rubicon.",
+    "The roadhead, the last village, the end of the phone signal: comfort ends and the adventure becomes real.",
+    "Siddhartha rides out of the palace at night and does not look back.",
+    "M-36 0V-56 M36 0V-56 M-48 -56C-20 -62 20 -62 48 -56 M-40 -44H40 M0 -44V-56"
+    ],
+    [
+    124,
+    1,
+    "the tests",
+    "The new world tests everything. You learn who you can rope up with.",
+    "Adaptation: more red blood cells, deeper breathing, muscles that learn economy.",
+    "Skills harden. Allies are earned. The loudest enemy is often your own voice.",
+    "Aristotle: we become brave by doing brave acts.",
+    "The daily trials of the field: load, cold, discipline, and finding out whom you can trust on a rope.",
+    "Odysseus meets monsters and friends on every island.",
+    "M0 0V-22 M0 -22L-26 -50 M0 -22L26 -50 M0 -22V-56 M-26 -50A4 4 0 1 0 -26 -51 M26 -50A4 4 0 1 0 26 -51 M0 -56A4 4 0 1 0 0 -57"
+    ],
+    [
+    153,
+    1,
+    "the inmost cave",
+    "The summit is close and the fear is closer. You prepare for what you have avoided.",
+    "Fatigue accumulates. Appetite fades. Every movement is paid for in oxygen.",
+    "The shadow surfaces: every doubt you buried in the city.",
+    "Jung: we grow not by imagining light, but by making our darkness conscious.",
+    "The night before the summit push or the crux: the preparation is done and only the fear remains.",
+    "Theseus walks into the labyrinth.",
+    "M-48 0C-48 -42 -24 -60 0 -60C24 -60 48 -42 48 0 M-24 0C-24 -24 -12 -34 0 -34C12 -34 24 -24 24 0 M-6 -14H6"
+    ],
+    [
+    180,
+    1,
+    "the ordeal",
+    "The abyss. Everything you thought you were is stripped away.",
+    "Hypoxia: about half the oxygen of sea level in every breath. You run on what you built.",
+    "Ego death. Surrender is not defeat; it is how you keep moving.",
+    "Nietzsche: what does not kill me makes me stronger.",
+    "The crux of every adventure: the summit day, the storm, the moment you want to turn back and do not.",
+    "The phoenix burns. Siddhartha faces Mara under the Bodhi tree.",
+    "M0 0C-26 -12 -18 -40 0 -62C2 -44 16 -40 12 -24C20 -30 22 -16 16 -8C12 -2 6 0 0 0Z M-30 0C-38 -8 -34 -20 -28 -28 M30 0C38 -8 34 -20 28 -28"
+    ],
+    [
+    212,
+    2,
+    "the reward",
+    "You seize the sword: not the summit, but who you had to become to reach it.",
+    "Endorphins and endocannabinoids flood in. Pain recedes. Time slows.",
+    "Clarity and flow. Maslow called it the peak experience.",
+    "Csikszentmihalyi: our best moments come when we stretch to our limit for something worthwhile.",
+    "The summit, the finish line, the route you climbed clean: and with it, new knowledge of what you can do.",
+    "Under the Bodhi tree, Siddhartha awakens.",
+    "M0 -70V-12 M-16 -16H16 M0 -12V2 M-5 -64L0 -74L5 -64 M-20 -66L-28 -74 M20 -66L28 -74 M-26 -50H-36 M26 -50H36"
+    ],
+    [
+    242,
+    2,
+    "the road back",
+    "The way down is where the journey is truly tested.",
+    "Tired legs, thin attention. The descent is where many accidents happen.",
+    "The pull to linger in the glory, or to rush home and forget. Both lose the gift.",
+    "Homer: Odysseus took ten years to reach home.",
+    "The descent and the journey home: an adventure is not over at the top, and this is where discipline matters most.",
+    "Odysseus, still at sea, still being tested.",
+    "M-46 -54C-12 -54 -34 -26 0 -26C34 -26 12 0 46 0 M-34 -60C-4 -60 -24 -32 8 -32C40 -32 20 -6 50 -6"
+    ],
+    [
+    270,
+    2,
+    "resurrection",
+    "The final test. The old self burns away and the new one rises.",
+    "Supercompensation: rested and refuelled, the body rebuilds stronger than before.",
+    "Integration. You become the person who did it, not the one who wished to.",
+    "The phoenix rises from its own ashes.",
+    "Back in safety, rested and fed, you realise the person who came down is not the one who went up.",
+    "From the ashes, the phoenix.",
+    "M0 -8C-10 -28 -40 -34 -56 -50C-38 -48 -24 -44 -14 -34C-18 -48 -16 -58 -8 -68C-4 -54 0 -44 0 -38C0 -44 4 -54 8 -68C16 -58 18 -48 14 -34C24 -44 38 -48 56 -50C40 -34 10 -28 0 -8Z M0 -8C-6 0 -4 8 0 14C4 8 6 0 0 -8"
+    ],
+    [
+    318,
+    3,
+    "the elixir",
+    "You come home carrying something others need: fire, courage, a way.",
+    "The adaptation comes home with you: a stronger heart, a steadier breath.",
+    "Autonomy. You lead yourself, and the world you build around you becomes a leader's world.",
+    "Campbell: the hero returns, master of the two worlds.",
+    "You bring the adventure home: into how you work, lead and live. And soon, another call.",
+    "Prometheus carries fire back to humankind.",
+    "M-20 -40H20C20 -22 10 -14 0 -12C-10 -14 -20 -22 -20 -40Z M0 -12V0 M-14 0H14 M0 -44C-7 -52 -2 -58 0 -66C2 -58 7 -52 0 -44"
+    ]
+    ];
+  var ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"];
+  var sec = document.getElementById("journey"), svg = document.getElementById("hjsvg"), cam = document.getElementById("hjcam");
+  var ln = document.getElementById("hjln"), gl = document.getElementById("hjgl"), tip = document.getElementById("hjtip"), ring = document.getElementById("hjring");
+  var stG = document.getElementById("hjstages"), ov = document.getElementById("hjov"), thr = document.getElementById("hjthr"), tk = document.getElementById("hjk"), tu = document.getElementById("hju");
+  var chap = document.getElementById("hjchap"), ax = document.getElementById("hjax"), ab = document.getElementById("hjab"), lastAct = -1, orb = document.getElementById("hjorb"), lastZ = 0, panel = document.getElementById("hjpanel"), dark = document.getElementById("hjdark"), emb = document.getElementById("hjemb"), end = document.getElementById("hjend");
+  var count = document.getElementById("hjcount"), fill = document.getElementById("hjfill"), list = document.getElementById("hjlist");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var R = 1000, D2R = Math.PI / 180, pts = [], cum = [], STEP = 0.5, stEls = [], shown = -2, vw = 0, vh = 0, cur = null, raf = 0;
+  function clamp(v, a, b) { return Math.max(a === undefined ? 0 : a, Math.min(b === undefined ? 1 : b, v)); }
+  function ease(f) { return f * f * (3 - 2 * f); }
+  function bump(t, c, w) { var d = (t - c) / w; return Math.exp(-d * d); }
+  /* the terrain of the story: height above the circle, read as altitude when you are on it */
+  function rad(t) {
+    var under = clamp((t - 90) / 20) * (1 - clamp((t - 250) / 20));
+    var h = 6 * Math.sin(t * D2R * 9) + 4 * Math.sin(t * D2R * 23 + 1.3);
+    h += under * (10 * Math.sin(t * D2R * 31 + .4) + 6 * Math.sin(t * D2R * 57));
+    h += 34 * bump(t, 26, 5) - 28 * bump(t, 50, 9) + 22 * bump(t, 70, 8);
+    h += 40 * clamp((t - 84) / 10) * (1 - clamp((t - 96) / 10)) - 10;
+    h += -70 * bump(t, 180, 12) + 95 * bump(t, 212, 7) - 30 * bump(t, 242, 10) + 80 * bump(t, 270, 8) + 30 * bump(t, 318, 10);
+    return R + h;
+  }
+  function P(t) { var r = rad(t); return [r * Math.sin(t * D2R), -r * Math.cos(t * D2R)]; }
+  function build() {
+    pts = []; cum = [0];
+    for (var t = 0; t <= 360.0001; t += STEP) { pts.push(P(t)); if (pts.length > 1) { var a = pts[pts.length - 2], b = pts[pts.length - 1]; cum.push(cum[cum.length - 1] + Math.hypot(b[0] - a[0], b[1] - a[1])); } }
+    var d = "M" + pts.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" L");
+    ln.setAttribute("d", d); gl.setAttribute("d", d);
+    var L = cum[cum.length - 1]; ln.style.strokeDasharray = gl.style.strokeDasharray = L + " " + L;
+    thr.setAttribute("x1", -1.5 * R); thr.setAttribute("x2", 1.5 * R); thr.setAttribute("y1", 0); thr.setAttribute("y2", 0); thr.setAttribute("vector-effect", "non-scaling-stroke");
+    tk.setAttribute("transform", "translate(" + (R + 150) + " -22) rotate(90)"); tu.setAttribute("transform", "translate(" + (R + 150) + " 22) rotate(90)");
+    tk.setAttribute("text-anchor", "end"); tu.setAttribute("text-anchor", "start");
+    ax.setAttribute("x1", 0); ax.setAttribute("x2", 0); ax.setAttribute("y1", -1.5 * R); ax.setAttribute("y2", 1.5 * R); ax.setAttribute("vector-effect", "non-scaling-stroke");
+    ab.setAttribute("text-anchor", "middle"); ab.setAttribute("transform", "translate(0 " + (R + 230) + ") rotate(180)");
+    stG.innerHTML = ""; stEls = []; var mob = innerWidth <= 900;
+    S.forEach(function (s, i) {
+      var t = s[0], p = P(t), o = P(t), r = rad(t), ox = (r + 120) * Math.sin(t * D2R), oy = -(r + 120) * Math.cos(t * D2R), nx = (r + 52) * Math.sin(t * D2R), ny = -(r + 52) * Math.cos(t * D2R);
+      var g = document.createElementNS("http://www.w3.org/2000/svg", "g"); g.setAttribute("class", "st");
+      g.innerHTML = '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="8" vector-effect="non-scaling-stroke"/>' +
+        '<text class="rn" text-anchor="middle" transform="translate(' + ox.toFixed(1) + " " + oy.toFixed(1) + ") rotate(" + t + ')">' + ROMAN[i].toUpperCase() + "</text>" +
+        '<text class="nm" text-anchor="middle" transform="translate(' + nx.toFixed(1) + " " + ny.toFixed(1) + ") rotate(" + t + ')">' + s[2] + "</text>" +
+        (mob ? '<g class="gy" transform="translate(' + ((r + 94) * Math.sin(t * D2R)).toFixed(1) + " " + (-(r + 94) * Math.cos(t * D2R)).toFixed(1) + ") rotate(" + t + ') scale(1.05)"><path pathLength="1" d="' + s[9] + '"/></g>'
+             : '<g class="gy" transform="translate(' + ((r - 70) * Math.sin(t * D2R)).toFixed(1) + " " + (-(r - 70) * Math.cos(t * D2R)).toFixed(1) + ") rotate(" + t + ') scale(1.25) translate(0 70)"><path pathLength="1" d="' + s[9] + '"/></g>');
+      stG.appendChild(g); stEls.push(g);
+    });
+    list.innerHTML = S.map(function (s, i) { return "<li><b>" + ROMAN[i] + ". " + s[2] + "</b>: " + s[3] + " " + s[6] + " Mind: " + s[5] + " Body: " + s[4] + " On an adventure: " + s[7] + "</li>"; }).join("");
+    /* embers for the phoenix */
+    var e = ""; for (var k = 0; k < 34; k++) e += '<i style="left:' + (8 + (k * 37) % 84) + "%;--dx:" + (((k * 53) % 40) - 20) + "px;animation-duration:" + (3.2 + (k % 7) * .45).toFixed(2) + "s;animation-delay:-" + ((k * .37) % 4).toFixed(2) + 's"></i>';
+    emb.innerHTML = e;
+  }
+  function layout() {
+    vw = innerWidth; vh = innerHeight;
+    svg.setAttribute("viewBox", "0 0 " + vw + " " + vh);
+    /* the overview: the whole circle, labelled upright, for the end */
+    var c = overview(), h = "";
+    S.forEach(function (s, i) {
+      var t = s[0] * D2R, rr = c.s * (rad(s[0]) + (vw > 900 ? 120 : 90)), x = c.x + rr * Math.sin(t), y = c.y - rr * Math.cos(t), anc = Math.sin(t) > .3 ? "start" : Math.sin(t) < -.3 ? "end" : "middle";
+      h += '<text class="r" x="' + x.toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="' + anc + '">' + ROMAN[i] + '</text><text x="' + x.toFixed(1) + '" y="' + (y + 10).toFixed(1) + '" text-anchor="' + anc + '">' + (vw > 600 ? s[2] : "") + "</text>";
+    });
+    var rr0 = c.s * R * (vw > 600 ? 1.62 : 1.32), rl = c.s * R * 1.3, qr = c.s * R * .5, small = vw <= 600;
+    h = '<g class="qd"><line x1="' + (c.x - rl).toFixed(1) + '" y1="' + c.y.toFixed(1) + '" x2="' + (c.x + rr0).toFixed(1) + '" y2="' + c.y.toFixed(1) + '"/><line x1="' + c.x.toFixed(1) + '" y1="' + (c.y - rl).toFixed(1) + '" x2="' + c.x.toFixed(1) + '" y2="' + (c.y + rl).toFixed(1) + '"/>' +
+      '<text x="' + (c.x + c.s * R * .62).toFixed(1) + '" y="' + (c.y - 8).toFixed(1) + '" text-anchor="middle">' + (small ? "known" : "the known world") + '</text><text x="' + (c.x + c.s * R * .62).toFixed(1) + '" y="' + (c.y + 18).toFixed(1) + '" text-anchor="middle">' + (small ? "unknown" : "the unknown") + '</text>' +
+      [["i · departure", 1, -1], ["ii · initiation", 1, 1], ["iii · transformation", -1, 1], ["iv · return", -1, -1]].map(function (q) { return '<text class="q" x="' + (c.x + q[1] * qr * .78).toFixed(1) + '" y="' + (c.y + q[2] * qr * .62 + 5).toFixed(1) + '" text-anchor="middle">' + (small ? q[0].split(" · ")[0] : q[0]) + "</text>"; }).join("") + "</g>" + h;
+    ov.innerHTML = h;
+    if (!reduce) sec.style.height = (vh * (1 + 15 * (vw > 900 ? .72 : .62))) + "px";
+  }
+  function overview() { var m = Math.min(vw * (vw > 900 ? .62 : .9), vh * .7); return { s: m / (2 * R * 1.22), x: vw * (vw > 900 ? .62 : .5), y: vh * (vw > 900 ? .5 : .4) }; }
+  function lenAt(t) { var i = clamp(t / STEP, 0, cum.length - 1), a = Math.floor(i), f = i - a; return cum[a] + ((cum[Math.min(a + 1, cum.length - 1)] - cum[a]) * f); }
+  function show(i) {
+    if (i === shown) return; shown = i;
+    var h;
+    if (i < 0) {
+      h = '<p class="num">the journey</p><h2 id="journey-h">every ascent is the hero\'s journey<span style="color:var(--mango)">.</span></h2>' +
+        '<p class="intro">Joseph Campbell found the same story in the myths of every culture: a call, a descent into the unknown, an ordeal, and a return with something precious. It is the shape of every real adventure, in the body and in the mind. It is the reason Move Outdoors exists.</p>' +
+        '<p class="mono hint"><span>keep scrolling to begin</span><i></i></p>';
+    } else {
+      var s = S[i];
+      h = '<p class="act">' + ACTS[s[1]] + '</p><p class="num">stage ' + ROMAN[i] + ' of xii</p><h3>' + s[2] + '</h3><p class="ess">' + s[3] + '</p>' +
+        '<dl class="hj__lens"><div><dt>philosophy</dt><dd>' + s[6] + '</dd></div><div><dt>psyche · mind</dt><dd>' + s[5] + '</dd></div><div><dt>soma · body</dt><dd>' + s[4] + '</dd></div><div class="adv"><dt>on an adventure</dt><dd>' + s[7] + '</dd></div></dl>' +
+        (s[8] ? '<p class="myth"><b>in myth</b>' + s[8] + "</p>" : "");
+    }
+    if (i >= 0 && S[i][1] !== lastAct) {
+      var nm = ACTS[S[i][1]].split(" · ");
+      chap.firstChild.textContent = nm[0]; chap.lastChild.textContent = nm[1] + " · " + nm[2];
+      chap.classList.remove("go"); void chap.offsetWidth; chap.classList.add("go");
+    }
+    lastAct = i >= 0 ? S[i][1] : -1;
+    panel.innerHTML = h; panel.classList.remove("swap"); void panel.offsetWidth; panel.classList.add("swap");
+    count.textContent = i < 0 ? "the call" : ROMAN[i] + " / xii";
+  }
+  var goal = { x: 0, y: -R, a: 0, s: 1 };
+  function update() {
+    var r = sec.getBoundingClientRect(), span = Math.max(1, sec.offsetHeight - vh), p = reduce ? 1 : clamp(-r.top / span);
+    /* the reading veil arrives softly with the section, and leaves the same way */
+    var pin = sec.firstElementChild, enter = clamp(r.top / vh), leave = clamp((r.bottom - vh) / (vh * .6));
+    pin.style.setProperty("--vf", enter.toFixed(3)); pin.style.setProperty("--veil", (Math.min(1 - enter * .85, leave)).toFixed(3));
+    var desk = vw > 900, zs = desk ? vw / 760 : vw / 470;
+    /* stops: the intro, the twelve stages, the return to the top. Hold, glide, hold. Then the pull back. */
+    var stops = [-4].concat(S.map(function (s) { return s[0]; }), [360]), pz = .9;
+    var q = clamp(p / pz), u = q * (stops.length - 1), k0 = Math.min(stops.length - 2, Math.floor(u)), f = ease(clamp((u - k0 - .2) / .6));
+    var t = Math.max(0, stops[k0] + (stops[k0 + 1] - stops[k0]) * f);
+    var tp = P(t), Lt = lenAt(t), L = cum[cum.length - 1];
+    ln.style.strokeDashoffset = gl.style.strokeDashoffset = (L - Lt).toFixed(1);
+    tip.setAttribute("cx", tp[0].toFixed(1)); tip.setAttribute("cy", tp[1].toFixed(1)); ring.setAttribute("cx", tp[0].toFixed(1)); ring.setAttribute("cy", tp[1].toFixed(1));
+    /* the camera rides the line, turned so the way ahead is always to the right */
+    var z = ease(clamp((p - pz) / (1 - pz - .02))), c = overview();
+    var sx = desk ? vw * .64 : vw * .5, sy = desk ? vh * .52 : vh * .3;
+    goal.s = zs + (c.s - zs) * z;
+    goal.a = -(t % 360) * (1 - z);
+    goal.x = tp[0] * (1 - z); goal.y = tp[1] * (1 - z);
+    goal.sx = sx + (c.x - sx) * z; goal.sy = sy + (c.y - sy) * z;
+    /* the light of the story: dark in the abyss, ablaze at the reward, embers at the resurrection */
+    dark.style.opacity = (Math.min(.82, .2 * bump(t, 150, 40) + .7 * bump(t, 180, 16)) * (1 - z)).toFixed(3);
+    gl.style.opacity = (.55 + .45 * bump(t, 212, 10) + .35 * bump(t, 270, 10) - .35 * bump(t, 180, 18)).toFixed(3);
+    emb.style.opacity = (bump(t, 270, 14) + .6 * z).toFixed(2);
+    var st = -1; for (var i = 0; i < S.length; i++) if (t >= S[i][0] - .5 && (k0 > 0 || f > .5)) st = i;
+    if (k0 === 0 && f < .5) st = -1;
+    stEls.forEach(function (g, i) { g.classList.toggle("on", i <= st && t >= S[i][0] - .5); g.classList.toggle("near", t >= S[i][0] - 16); var dd = Math.abs(t - S[i][0]); g.style.opacity = ((dd < 14 ? 1 : Math.max(.08, 1 - (dd - 14) / 18)) * (1 - z)).toFixed(2); });
+    lastZ = z;
+    show(z > .5 ? shown : st);
+    panel.style.opacity = (1 - clamp(z * 2.2)).toFixed(2);
+    ov.setAttribute("opacity", clamp((z - .5) * 2).toFixed(2));
+    end.classList.toggle("on", z > .75); chap.style.visibility = z > .3 ? "hidden" : "";
+    tk.style.opacity = tu.style.opacity = thr.style.opacity = (Math.max(bump(t, 90, 22), bump(t, 270, 22)) * (1 - z)).toFixed(2);
+    ax.style.opacity = ab.style.opacity = (bump(t, 180, 20) * (1 - z)).toFixed(2);
+    fill.style.width = (p * 100).toFixed(2) + "%";
+    if (z > .5) count.textContent = "xii / xii";
+    kick();
+  }
+  var lastT = 0;
+  function frame(now) {
+    raf = 0; if (!cur) cur = JSON.parse(JSON.stringify(goal));
+    now = now || performance.now(); var dt = lastT ? Math.min(.25, (now - lastT) / 1000) : .016; lastT = now;
+    var kf = reduce ? 1 : 1 - Math.exp(-dt * 9), moving = false;
+    for (var k in goal) { var d = goal[k] - cur[k]; if (k === "a" && Math.abs(d) > 180) d = d - 360 * Math.sign(d); if (Math.abs(d) > .02) { cur[k] += d * kf; moving = true; } else cur[k] = goal[k]; }
+    if (!moving) lastT = 0;
+    var s = cur.s;
+    ln.style.strokeWidth = (2.6 / s).toFixed(3); gl.style.strokeWidth = (16 / s).toFixed(3);
+    tip.setAttribute("r", (5.5 / s).toFixed(2)); ring.setAttribute("r", (10 / s).toFixed(2));
+    for (var j = 0; j < stEls.length; j++) stEls[j].firstChild.setAttribute("r", (7 / s).toFixed(2));
+    cam.setAttribute("transform", "translate(" + cur.sx.toFixed(1) + " " + cur.sy.toFixed(1) + ") scale(" + cur.s.toFixed(4) + ") rotate(" + cur.a.toFixed(2) + ") translate(" + (-cur.x).toFixed(1) + " " + (-cur.y).toFixed(1) + ")");
+    if (lastZ > .85 && !reduce) {
+      var th = (now / 1000 * 36) % 360, op = P(th);
+      orb.setAttribute("cx", op[0].toFixed(1)); orb.setAttribute("cy", op[1].toFixed(1)); orb.setAttribute("r", (6 / s).toFixed(2));
+      orb.setAttribute("opacity", Math.min(1, (lastZ - .85) / .1).toFixed(2)); moving = true;
+    } else orb.setAttribute("opacity", 0);
+    if (moving) kick();
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  var lw, lh, started = false;
+  function start() {
+    if (started) return; started = true;
+    build(); layout(); update(); frame();
+    addEventListener("scroll", update, { passive: true });
+    lw = innerWidth; lh = innerHeight;
+    addEventListener("resize", function () { if (innerWidth !== lw || Math.abs(innerHeight - lh) > 140) { var crossed = (lw <= 900) !== (innerWidth <= 900); lw = innerWidth; lh = innerHeight; if (crossed) build(); layout(); } update(); });
+  }
+  /* build the wheel only as the reader approaches it, so the first screen loads light */
+  var host = svg.closest("section") || svg.parentNode;
+  if ("IntersectionObserver" in window && host) {
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); } }, { rootMargin: "150% 0px" });
+    io.observe(host);
+  } else start();
+})();
+</script>
+
+
+<!-- ============ camp iii: evolution, the one program ============ -->
+<style>
+  .evo{padding:clamp(110px,13vw,190px) 0 clamp(90px,11vw,160px);background:linear-gradient(180deg,rgba(14,14,14,0) 0%,rgba(14,14,14,.6) 14%,rgba(14,14,14,.6) 86%,rgba(14,14,14,0) 100%)}
+  .evo__top{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,100px);align-items:end}
+  .evo__title{font:800 clamp(72px,13vw,210px)/.82 var(--display);letter-spacing:-.055em;margin-top:18px}
+  .evo__title sup{font-size:.16em;font-weight:500;letter-spacing:0;vertical-align:top;position:relative;top:.55em;color:var(--mango)}
+  .evo__tag{margin-top:20px;color:var(--mango)}
+  .evo__lead{max-width:30ch;font:600 clamp(24px,2.4vw,36px)/1.15 var(--display);letter-spacing:-.025em;color:var(--paper);padding-bottom:8px}
+  .yearx{position:relative;height:460vh;margin-top:clamp(56px,7vw,96px);background:linear-gradient(180deg,rgba(9,9,9,0) 0,rgba(9,9,9,.92) 60vh,rgba(9,9,9,.92) calc(100% - 60vh),rgba(9,9,9,0) 100%)}
+  .yearx__pin{position:sticky;top:0;height:100svh;overflow:hidden}
+  .yearx__track{position:absolute;left:0;top:0;height:100%;will-change:transform}
+  .yearx svg{position:absolute;left:0;top:0;overflow:visible}
+  .yearx .area{fill:url(#yearFill)}
+  .yearx .pro-ghost{fill:none;stroke:rgba(255,195,73,.18);stroke-width:1.4;stroke-dasharray:2 8}
+  .yearx .pro{fill:none;stroke:var(--mango);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 8px rgba(255,195,73,.6))}
+  .yearx .mgrid line{stroke:rgba(246,244,239,.09);stroke-width:1}
+  .yearx .mnum{font:800 clamp(120px,15vw,230px)/1 var(--display);letter-spacing:-.06em;fill:none;stroke:rgba(246,244,239,.09);stroke-width:1}
+  .yearx .mlab{font:500 12px var(--mono);fill:var(--faint);letter-spacing:.16em;text-transform:uppercase}
+  .yearx .mk line{stroke:rgba(246,244,239,.35);stroke-dasharray:2 5}
+  .yearx .mk circle{fill:#0b0b0b;stroke:var(--mango);stroke-width:2.2;transition:fill .4s}
+  .yearx .mk.on circle{fill:var(--mango)}
+  .yearx .mk text{font:600 15px var(--mono);fill:var(--paper);letter-spacing:.06em}
+  .yearx .mk text.s{font-weight:500;font-size:12.5px;fill:var(--faint);letter-spacing:.12em;text-transform:uppercase}
+  .yearx .peak text{font:800 clamp(30px,3vw,46px) var(--display);fill:var(--mango);letter-spacing:-.03em}
+  .yearx .tip{fill:var(--mango);filter:drop-shadow(0 0 10px rgba(255,195,73,.95))}
+  .yearx__read{position:absolute;left:var(--gutter);top:clamp(92px,13vh,140px);display:grid;gap:10px;z-index:2;pointer-events:none}
+  .yearx__read b{font:800 clamp(54px,6.4vw,104px)/.85 var(--display);letter-spacing:-.05em}
+  .yearx__read b i{font-style:normal;color:var(--mango)}
+  .yearx__read #ynote{color:var(--mist);max-width:40ch;letter-spacing:.14em}
+  .evo__grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,6vw,100px);margin-top:clamp(56px,7vw,96px);align-items:start}
+  .spec{margin:0;display:grid}
+  .spec div{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:17px 0;border-top:1px solid var(--line)}
+  .spec div:last-child{border-bottom:1px solid var(--line)}
+  .spec dt{font:500 11px/1.9 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+  .spec dd{margin:0;color:var(--paper)}
+  .why{display:grid;gap:20px}
+  .why h3{font:700 clamp(34px,3.6vw,54px)/1 var(--display);letter-spacing:-.035em}
+  .why p{color:var(--mist);max-width:52ch}
+  .why .flow{border-left:2px solid var(--mango);padding-left:18px;color:var(--paper)}
+  .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+  .ghost-btn{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:12px 20px;font:600 14px/1 var(--body);transition:border-color .3s,color .3s}
+  .ghost-btn:hover{border-color:var(--mango);color:var(--mango)}
+  @media (max-width:900px){.evo__top,.evo__grid{grid-template-columns:1fr}.spec div{grid-template-columns:1fr;gap:6px}
+    .yearx__read b{font-size:15vw}}
+  @media (prefers-reduced-motion:reduce){.yearx{height:auto}.yearx__pin{position:relative;overflow-x:auto}.yearx__track{position:relative}}
+</style>
+<section class="evo" id="evolution" data-world="0.28" data-camp="camp iii">
+  <div class="wrap">
+    <div class="evo__top">
+      <div>
+        <p class="eyebrow">the program</p>
+        <h2 class="evo__title">evolution<sup>™</sup></h2>
+        <p class="mono evo__tag">defined by himalayas™</p>
+      </div>
+      <p class="evo__lead">A year-long ascent: twelve months of coaching that end in the Himalaya, on a 6,000-metre peak and then a 7,000-metre one.</p>
+    </div>
+  </div>
+  <figure class="yearx" id="yearx" aria-label="The Evolution year drawn as a mountain profile: training builds through twelve months, with two meetups, and ends on a 6,000 m and then a 7,000 m summit." style="margin-inline:0;margin-bottom:0">
+    <div class="yearx__pin">
+      <div class="yearx__track" id="yearTrack"><svg id="yearSvg" role="img" aria-hidden="true"></svg></div>
+      <div class="yearx__read"><span class="eyebrow">the evolution year</span><b>month <i id="ymonth">01</i></b><span class="mono" id="ynote">assessment &amp; base · where you start</span></div>
+      <div class="jprog mono" aria-hidden="true"><span>month 1</span><span class="bar2"><b id="yfill"></b></span><span>the climb</span></div>
+    </div>
+  </figure>
+  <div class="wrap">
+    <div class="evo__grid">
+      <dl class="spec">
+        <div><dt>duration</dt><dd>Twelve months</dd></div>
+        <div><dt>cohort</dt><dd>Ten to fifteen athletes. Never more than fifteen.</dd></div>
+        <div><dt>coaching</dt><dd>Remote and continuous, through TrainingPeaks and Garmin</dd></div>
+        <div><dt>in the mountains</dt><dd>Two meetups during the year, then the climb</dd></div>
+        <div><dt>method</dt><dd>Built on the principles of <em>Training for the New Alpinism</em></dd></div>
+        <div><dt>coaches</dt><dd>Nischay Attri and a second instructor</dd></div>
+        <div><dt>objective</dt><dd>A 6,000 m peak, then a 7,000 m peak, back to back</dd></div>
+      </dl>
+      <div class="why">
+        <h3>beyond the gym<span class="dot">.</span></h3>
+        <p>Evolution builds the engine for a long, active life: endurance, strength, a steadier mind, and the confidence that only comes from earning a summit. Then, every year, a return to the quieter, cleaner Himalaya.</p>
+        <p class="flow">The method chases flow: challenge matched to skill, so every goal you reach shows you the next one.</p>
+        <div class="ctas">
+          <a class="apply" href="evolution/index.html#apply">apply for the next cohort</a>
+          <a class="ghost-btn" href="evolution/index.html">see the full programme</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ camp iii: the field reel, real frames from the mountain ============ -->
+<style>
+  .reel{position:relative;height:420vh;background:linear-gradient(180deg,rgba(9,9,9,0) 0,rgba(9,9,9,.94) 70vh,rgba(9,9,9,.94) calc(100% - 70vh),rgba(9,9,9,0) 100%)}
+  .reel__pin{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+  .reel__head{position:absolute;left:var(--gutter);top:clamp(92px,13vh,140px);z-index:3;transition:opacity .4s;display:grid;gap:12px;max-width:520px;pointer-events:none}
+  .reel__head h2{font-size:clamp(34px,4vw,60px)}
+  .reel__head p:not(.eyebrow){color:var(--mist);font-size:15px;max-width:40ch}
+  .reel__track{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;gap:clamp(22px,3vw,56px);padding:0 22vw 0 max(46vw,540px);will-change:transform}
+  .fr{margin:0;flex:none;display:grid;gap:12px}
+  .fr-img{overflow:hidden;border-radius:6px;background:#1a1a1a;box-shadow:0 30px 80px -30px rgba(0,0,0,.9)}
+  .fr-img img{width:100%;height:100%;object-fit:cover}
+  .fr--s .fr-img{height:clamp(280px,62vh,700px);aspect-ratio:1/1}
+  .fr--p .fr-img{height:clamp(320px,70vh,780px);aspect-ratio:4/5}
+  .fr:nth-of-type(3n+1){transform:translateY(4vh)} .fr:nth-of-type(3n+2){transform:translateY(-4vh)}
+  .fr figcaption{color:var(--faint);letter-spacing:.14em}
+  .fr figcaption b{color:var(--mango);font-weight:500;margin-right:8px}
+  .fr-ch{flex:none;display:grid;gap:14px;padding:0 clamp(10px,2vw,40px)}
+  .fr-ch b{font:800 clamp(56px,7.4vw,124px)/.86 var(--display);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.2px rgba(255,195,73,.75);white-space:nowrap}
+  .reel .jprog{z-index:2}
+  @media (max-width:900px){
+    .reel__head{top:92px;right:var(--gutter)}
+    .reel__track{padding:0 12vw 0 92vw;gap:20px}
+    .fr--s .fr-img{height:auto;width:78vw} .fr--p .fr-img{height:auto;width:72vw}
+    .fr:nth-of-type(3n+1){transform:translateY(7vh)} .fr:nth-of-type(3n+2){transform:translateY(4vh)}
+    .fr-ch b{font-size:17vw}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reel{height:auto}.reel__pin{position:relative;overflow-x:auto}.reel__track{position:relative}.fr-img img{width:100%;margin:0}
+  }
+</style>
+<section class="reel" id="field" data-world="0.08" data-camp="camp iii" aria-labelledby="field-h">
+  <div class="reel__pin">
+    <div class="reel__head">
+      <p class="eyebrow">from the field</p>
+      <h2 class="hl" id="field-h">this is what it looks like<span class="dot">.</span></h2>
+      <p>Frames from Move Outdoors expeditions and programs, made on the mountain.</p>
+    </div>
+    <div class="reel__track" id="reelTrack">
+      <div class="fr-ch" aria-hidden="true"><span class="mono">chapter</span><b>the approach.</b></div>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/e14-sm.webp" srcset="img/field/e14-sm.webp 720w, img/field/e14-sm-1080.webp 1080w, img/field/e14.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: the walk in" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>01</b> the walk in</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/e1-sm.webp" srcset="img/field/e1-sm.webp 720w, img/field/e1-sm-1080.webp 1080w, img/field/e1.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: the range, before the climb" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>02</b> the range, before the climb</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/e4-sm.webp" srcset="img/field/e4-sm.webp 720w, img/field/e4-sm-1080.webp 1080w, img/field/e4.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: a line of steps on the snowfield" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>03</b> a line of steps on the snowfield</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/ladakh-sm.webp" srcset="img/field/ladakh-sm.webp 720w, img/field/ladakh-sm-1080.webp 1080w, img/field/ladakh.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: ladakh himalaya" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>04</b> ladakh himalaya</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/e2-sm.webp" srcset="img/field/e2-sm.webp 720w, img/field/e2-sm-1080.webp 1080w, img/field/e2.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: leh valley in winter" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>05</b> leh valley in winter</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/e8-sm.webp" srcset="img/field/e8-sm.webp 720w, img/field/e8-sm-1080.webp 1080w, img/field/e8.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: the objective" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>06</b> the objective</figcaption></figure>
+      <div class="fr-ch" aria-hidden="true"><span class="mono">chapter</span><b>the glacier.</b></div>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/kun-sm.webp" srcset="img/field/kun-sm.webp 720w, img/field/kun-sm-1080.webp 1080w, img/field/kun.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: mt. kun, ladakh himalaya" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>07</b> mt. kun, ladakh himalaya</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/e17-sm.webp" srcset="img/field/e17-sm.webp 720w, img/field/e17-sm-1080.webp 1080w, img/field/e17.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: roping up on the glacier" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>08</b> roping up on the glacier</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/e10-sm.webp" srcset="img/field/e10-sm.webp 720w, img/field/e10-sm-1080.webp 1080w, img/field/e10.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: under the serac" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>09</b> under the serac</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/e9-sm.webp" srcset="img/field/e9-sm.webp 720w, img/field/e9-sm-1080.webp 1080w, img/field/e9.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: ice older than memory" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>10</b> ice older than memory</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/e5-sm.webp" srcset="img/field/e5-sm.webp 720w, img/field/e5-sm-1080.webp 1080w, img/field/e5.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: crevasse country" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>11</b> crevasse country</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/e7-sm.webp" srcset="img/field/e7-sm.webp 720w, img/field/e7-sm-1080.webp 1080w, img/field/e7.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: moving together on one rope" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>12</b> moving together on one rope</figcaption></figure>
+      <div class="fr-ch" aria-hidden="true"><span class="mono">chapter</span><b>the summit day.</b></div>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/e13-sm.webp" srcset="img/field/e13-sm.webp 720w, img/field/e13-sm-1080.webp 1080w, img/field/e13.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: crampons on, before the push" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>13</b> crampons on, before the push</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/e12-sm.webp" srcset="img/field/e12-sm.webp 720w, img/field/e12-sm-1080.webp 1080w, img/field/e12.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: the summit ridge, roped" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>14</b> the summit ridge, roped</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/satopanth-sm.webp" srcset="img/field/satopanth-sm.webp 720w, img/field/satopanth-sm-1080.webp 1080w, img/field/satopanth.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: mt. satopanth, garhwal · 7,075 m" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>15</b> mt. satopanth, garhwal · 7,075 m</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/times-sm.webp" srcset="img/field/times-sm.webp 720w, img/field/times-sm-1080.webp 1080w, img/field/times.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: times expedition, mt. satopanth" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>16</b> times expedition, mt. satopanth</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/e6-sm.webp" srcset="img/field/e6-sm.webp 720w, img/field/e6-sm-1080.webp 1080w, img/field/e6.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: last light on the col" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>17</b> last light on the col</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/e3-sm.webp" srcset="img/field/e3-sm.webp 720w, img/field/e3-sm-1080.webp 1080w, img/field/e3.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: wind on the ridge" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>18</b> wind on the ridge</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/e16-sm.webp" srcset="img/field/e16-sm.webp 720w, img/field/e16-sm-1080.webp 1080w, img/field/e16.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: rest at the top" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>19</b> rest at the top</figcaption></figure>
+      <div class="fr-ch" aria-hidden="true"><span class="mono">chapter</span><b>the people.</b></div>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/sherpa-sm.webp" srcset="img/field/sherpa-sm.webp 720w, img/field/sherpa-sm-1080.webp 1080w, img/field/sherpa.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: gyalpo sherpa, uttarkashi" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>20</b> gyalpo sherpa, uttarkashi</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/jagarnath-sm.webp" srcset="img/field/jagarnath-sm.webp 720w, img/field/jagarnath-sm-1080.webp 1080w, img/field/jagarnath.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: jagarnath" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>21</b> jagarnath</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/iceclimb-sm.webp" srcset="img/field/iceclimb-sm.webp 720w, img/field/iceclimb-sm-1080.webp 1080w, img/field/iceclimb.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: ice climbing, ladakh himalaya" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>22</b> ice climbing, ladakh himalaya</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/e15-sm.webp" srcset="img/field/e15-sm.webp 720w, img/field/e15-sm-1080.webp 1080w, img/field/e15.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: the long carry" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>23</b> the long carry</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/e11-sm.webp" srcset="img/field/e11-sm.webp 720w, img/field/e11-sm-1080.webp 1080w, img/field/e11.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: camp, after the descent" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>24</b> camp, after the descent</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/caroline-sm.webp" srcset="img/field/caroline-sm.webp 720w, img/field/caroline-sm-1080.webp 1080w, img/field/caroline.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: caroline george" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>25</b> caroline george</figcaption></figure>
+      <figure class="fr fr--s"><div class="fr-img"><img src="img/field/wanderer-sm.webp" srcset="img/field/wanderer-sm.webp 720w, img/field/wanderer-sm-1080.webp 1080w, img/field/wanderer.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: solitude and extreme adventure" width="1400" height="1400" loading="lazy" decoding="async"></div><figcaption class="mono"><b>26</b> solitude and extreme adventure</figcaption></figure>
+      <div class="fr-ch" aria-hidden="true"><span class="mono">chapter</span><b>winterdance.</b></div>
+      <figure class="fr fr--p"><div class="fr-img"><img src="img/field/wd19-sm.webp" srcset="img/field/wd19-sm.webp 720w, img/field/wd19-sm-1080.webp 1080w, img/field/wd19.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: winterdance · the art of flowing upwards" width="1400" height="1750" loading="lazy" decoding="async"></div><figcaption class="mono"><b>27</b> winterdance · the art of flowing upwards</figcaption></figure>
+      <figure class="fr fr--p"><div class="fr-img"><img src="img/field/wd6-sm.webp" srcset="img/field/wd6-sm.webp 720w, img/field/wd6-sm-1080.webp 1080w, img/field/wd6.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: winterdance, ladakh" width="1400" height="1750" loading="lazy" decoding="async"></div><figcaption class="mono"><b>28</b> winterdance, ladakh</figcaption></figure>
+      <figure class="fr fr--p"><div class="fr-img"><img src="img/field/wd15-sm.webp" srcset="img/field/wd15-sm.webp 720w, img/field/wd15-sm-1080.webp 1080w, img/field/wd15.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: winterdance, leh" width="1400" height="1750" loading="lazy" decoding="async"></div><figcaption class="mono"><b>29</b> winterdance, leh</figcaption></figure>
+      <figure class="fr fr--p"><div class="fr-img"><img src="img/field/wd13-sm.webp" srcset="img/field/wd13-sm.webp 720w, img/field/wd13-sm-1080.webp 1080w, img/field/wd13.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: the frozen falls, winterdance" width="1400" height="1750" loading="lazy" decoding="async"></div><figcaption class="mono"><b>30</b> the frozen falls, winterdance</figcaption></figure>
+      <figure class="fr fr--p"><div class="fr-img"><img src="img/field/wd11-sm.webp" srcset="img/field/wd11-sm.webp 720w, img/field/wd11-sm-1080.webp 1080w, img/field/wd11.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: building the anchor" width="1400" height="1750" loading="lazy" decoding="async"></div><figcaption class="mono"><b>31</b> building the anchor</figcaption></figure>
+      <figure class="fr fr--p"><div class="fr-img"><img src="img/field/wd4-sm.webp" srcset="img/field/wd4-sm.webp 720w, img/field/wd4-sm-1080.webp 1080w, img/field/wd4.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: the briefing" width="1400" height="1750" loading="lazy" decoding="async"></div><figcaption class="mono"><b>32</b> the briefing</figcaption></figure>
+      <figure class="fr fr--p"><div class="fr-img"><img src="img/field/wd2-sm.webp" srcset="img/field/wd2-sm.webp 720w, img/field/wd2-sm-1080.webp 1080w, img/field/wd2.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: between pitches" width="1400" height="1750" loading="lazy" decoding="async"></div><figcaption class="mono"><b>33</b> between pitches</figcaption></figure>
+      <figure class="fr fr--p"><div class="fr-img"><img src="img/field/wd12-sm.webp" srcset="img/field/wd12-sm.webp 720w, img/field/wd12-sm-1080.webp 1080w, img/field/wd12.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: tea at the crag" width="1400" height="1750" loading="lazy" decoding="async"></div><figcaption class="mono"><b>34</b> tea at the crag</figcaption></figure>
+      <figure class="fr fr--p"><div class="fr-img"><img src="img/field/wd9-sm.webp" srcset="img/field/wd9-sm.webp 720w, img/field/wd9-sm-1080.webp 1080w, img/field/wd9.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: the walk to the ice" width="1400" height="1750" loading="lazy" decoding="async"></div><figcaption class="mono"><b>35</b> the walk to the ice</figcaption></figure>
+      <figure class="fr fr--p"><div class="fr-img"><img src="img/field/wd7-sm.webp" srcset="img/field/wd7-sm.webp 720w, img/field/wd7-sm-1080.webp 1080w, img/field/wd7.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: the cohort" width="1400" height="1750" loading="lazy" decoding="async"></div><figcaption class="mono"><b>36</b> the cohort</figcaption></figure>
+      <figure class="fr fr--p"><div class="fr-img"><img src="img/field/wd14-sm.webp" srcset="img/field/wd14-sm.webp 720w, img/field/wd14-sm-1080.webp 1080w, img/field/wd14.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: after the climb" width="1400" height="1750" loading="lazy" decoding="async"></div><figcaption class="mono"><b>37</b> after the climb</figcaption></figure>
+      <figure class="fr fr--p"><div class="fr-img"><img src="img/field/wd1-sm.webp" srcset="img/field/wd1-sm.webp 720w, img/field/wd1-sm-1080.webp 1080w, img/field/wd1.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: on the ice" width="1400" height="1750" loading="lazy" decoding="async"></div><figcaption class="mono"><b>38</b> on the ice</figcaption></figure>
+      <figure class="fr fr--p"><div class="fr-img"><img src="img/field/wd17-sm.webp" srcset="img/field/wd17-sm.webp 720w, img/field/wd17-sm-1080.webp 1080w, img/field/wd17.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: the approach walk" width="1400" height="1750" loading="lazy" decoding="async"></div><figcaption class="mono"><b>39</b> the approach walk</figcaption></figure>
+      <figure class="fr fr--p"><div class="fr-img"><img src="img/field/wd3-sm.webp" srcset="img/field/wd3-sm.webp 720w, img/field/wd3-sm-1080.webp 1080w, img/field/wd3.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: after the session" width="1400" height="1750" loading="lazy" decoding="async"></div><figcaption class="mono"><b>40</b> after the session</figcaption></figure>
+      <figure class="fr fr--p"><div class="fr-img"><img src="img/field/wd16-sm.webp" srcset="img/field/wd16-sm.webp 720w, img/field/wd16-sm-1080.webp 1080w, img/field/wd16.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: the instructors" width="1400" height="1750" loading="lazy" decoding="async"></div><figcaption class="mono"><b>41</b> the instructors</figcaption></figure>
+      <figure class="fr fr--p"><div class="fr-img"><img src="img/field/wd18-sm.webp" srcset="img/field/wd18-sm.webp 720w, img/field/wd18-sm-1080.webp 1080w, img/field/wd18.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: the trail in" width="1400" height="1750" loading="lazy" decoding="async"></div><figcaption class="mono"><b>42</b> the trail in</figcaption></figure>
+      <figure class="fr fr--p"><div class="fr-img"><img src="img/field/wd8-sm.webp" srcset="img/field/wd8-sm.webp 720w, img/field/wd8-sm-1080.webp 1080w, img/field/wd8.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: a long winter walk" width="1400" height="1750" loading="lazy" decoding="async"></div><figcaption class="mono"><b>43</b> a long winter walk</figcaption></figure>
+      <figure class="fr fr--p"><div class="fr-img"><img src="img/field/wd5-sm.webp" srcset="img/field/wd5-sm.webp 720w, img/field/wd5-sm-1080.webp 1080w, img/field/wd5.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: scrambling the rock" width="1400" height="1750" loading="lazy" decoding="async"></div><figcaption class="mono"><b>44</b> scrambling the rock</figcaption></figure>
+      <figure class="fr fr--p"><div class="fr-img"><img src="img/field/wd10-sm.webp" srcset="img/field/wd10-sm.webp 720w, img/field/wd10-sm-1080.webp 1080w, img/field/wd10.webp 1400w" sizes="(max-width:900px) 80vw, 62vh" alt="Move Outdoors: on the way to the falls" width="1400" height="1750" loading="lazy" decoding="async"></div><figcaption class="mono"><b>45</b> on the way to the falls</figcaption></figure>
+    </div>
+    <div class="jprog mono" aria-hidden="true"><span>the reel</span><span class="bar2"><b id="rfill"></b></span><span id="rcount">01 / 45</span></div>
+  </div>
+</section>
+
+<!-- ============ camp iv: the founder ============ -->
+<style>
+  .founder{position:relative;min-height:100svh;display:grid;align-items:center;overflow:hidden}
+  .founder__img{position:absolute;inset:0 0 0 auto;width:min(78vw,1250px)}
+  .founder__img picture{display:block;width:100%;height:100%}
+  .founder__img img{width:100%;height:100%;object-fit:cover;object-position:72% 0%;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 42%),linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0%,#000 42%),linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%);mask-composite:intersect}
+  .founder__text{position:relative;display:grid;gap:22px;max-width:620px;margin-left:var(--gutter);padding:120px 0}
+  .founder h2{font-size:clamp(44px,6vw,92px)}
+  .founder p:not(.eyebrow):not(.stats){color:var(--mist);max-width:50ch}
+  .stats{display:flex;flex-wrap:wrap;gap:10px 26px;font:500 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--paper)}
+  .stats b{color:var(--mango);font-weight:500}
+  .founder a.more{justify-self:start;font:600 14px/1 var(--body);color:var(--mango);border-bottom:1px solid rgba(255,195,73,.4);padding-bottom:5px}
+  @media (max-width:900px){
+    .founder{display:block;min-height:0}
+    .founder__img{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:4/5}
+    .founder__img img{object-position:50% 15%;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 70%,transparent 100%)}
+    .founder__text{margin:-40px var(--gutter) 0;padding:0 0 100px}
+  }
+</style>
+<section class="founder" id="founder" data-world="0.14" data-camp="camp iv">
+  <div class="founder__img"><picture><source media="(max-width:900px)" srcset="img/founder-standing-m.webp" width="900" height="1126"><img src="img/founder-standing.webp" srcset="img/founder-standing-sm.webp 1000w, img/founder-standing.webp 1920w" sizes="78vw" alt="Nischay Attri, founder of Move Outdoors, standing in a white shirt against a grey wall" loading="lazy" width="1920" height="1081"></picture></div>
+  <div class="founder__text">
+    <p class="eyebrow">the founder</p>
+    <h2 class="hl">come to the mountains with me<span class="dot">.</span></h2>
+    <p>Nischay Attri has been on 33 expeditions, among them first ascents of unclimbed, unnamed peaks and solo speed ascents. He has taught as visiting faculty at a national mountaineering institute (the Nehru Institute of Mountaineering, Uttarkashi) and has overseen the training of close to 800 mountain trainees.</p>
+    <p>He works with Indian and international athletes on their 8,000-metre projects: Everest, Manaslu and the pursuit of all fourteen 8,000-metre peaks. He is also a paragliding pilot with 450 hours in the air.</p>
+    <p>A mountain-rescue operative, he was part of the first response to the 2022 avalanche on Draupadi ka Danda II, one of the gravest tragedies Indian and global mountaineering have known. He is an associate member of the Indian Mountaineering Foundation. Move Outdoors is how he passes it on.</p>
+    <p class="stats"><span><b>33</b> expeditions</span><span><b>~800</b> trainees</span><span><b>450 h</b> flying</span></p>
+    <a class="more" href="https://www.nischayattri.com">nischayattri.com →</a>
+  </div>
+</section>
+
+<!-- ============ camp iv: in media + the journal ============ -->
+<style>
+  .press{padding:clamp(90px,11vw,160px) 0 clamp(40px,5vw,70px);background:linear-gradient(180deg,rgba(12,12,12,0),rgba(12,12,12,.72) 18%,rgba(12,12,12,.72))}
+  .press__head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+  .press__head h2,.reads__head h2{font-size:clamp(40px,5.4vw,84px)}
+  .press__list{list-style:none;margin:clamp(40px,5vw,70px) 0 0;padding:0;border-top:1px solid var(--line)}
+  .press__item a{display:grid;grid-template-columns:220px 1fr auto;gap:clamp(16px,3vw,48px);align-items:baseline;padding:clamp(26px,3vw,40px) 0;border-bottom:1px solid var(--line);transition:padding .6s var(--ease)}
+  .press__item h3{font:700 clamp(26px,2.9vw,46px)/1 var(--display);letter-spacing:-.035em;text-wrap:balance;transition:color .4s}
+  .press__item .award{display:block;margin-top:12px;color:var(--mango)}
+  .press__item .go{font:600 14px/1 var(--body);color:var(--mist);white-space:nowrap;transition:color .4s,transform .5s var(--ease)}
+  .press__item a:hover h3{color:var(--mango)} .press__item a:hover .go{color:var(--mango);transform:translateX(6px)}
+  .press__item a:hover{padding-left:14px}
+  .reads{padding:clamp(60px,7vw,110px) 0 clamp(90px,10vw,150px);background:rgba(12,12,12,.72)}
+  .reads__head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+  .reads__row{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.2vw,32px);margin-top:clamp(36px,4vw,56px)}
+  .reads .card{display:grid;gap:12px;align-content:start}
+  .reads .card .img{border-radius:16px;overflow:hidden;aspect-ratio:1/1;border:1px solid var(--line)}
+  .reads .card .img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+  .reads .card:hover h3{color:var(--mango)}
+  .reads .card h3{font:700 clamp(23px,1.9vw,29px)/1.02 var(--display);letter-spacing:-.03em;text-wrap:balance}
+  .reads .card p.desc{color:var(--mist);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .reads__list{list-style:none;margin:clamp(30px,3.5vw,50px) 0 0;padding:0;border-top:1px solid var(--line)}
+  .reads__list a{display:grid;grid-template-columns:170px 1fr auto;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .5s var(--ease)}
+  .reads__list h3{font:700 clamp(20px,1.7vw,26px)/1.1 var(--display);letter-spacing:-.025em;transition:color .4s}
+  .reads__list a:hover{padding-left:12px} .reads__list a:hover h3{color:var(--mango)}
+  .reads__list .go{color:var(--mist);font:600 14px/1 var(--body);white-space:nowrap}
+  @media (max-width:900px){.reads__list a{grid-template-columns:1fr;gap:8px}.reads__list .go{display:none}}
+  @media (max-width:900px){
+    .press__item a{grid-template-columns:1fr;gap:10px}.press__item .go{justify-self:start}
+    .reads__row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(var(--gutter)*-1);padding-right:var(--gutter);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+    .reads__row::-webkit-scrollbar{display:none}
+    .reads .card{flex:0 0 80vw;scroll-snap-align:start}
+  }
+</style>
+<section class="press" id="media" data-world="0.12" data-camp="camp iv" aria-labelledby="media-h">
+  <div class="wrap">
+    <div class="press__head">
+      <div><p class="eyebrow">in media</p><h2 class="hl" id="media-h" style="margin-top:16px">what others have written<span class="dot">.</span></h2></div>
+    </div>
+    <ul class="press__list">
+      <li class="press__item"><a href="https://businessconnectmagazine.in/2024/Innovative-Business-Leader-of-The-Year-2024/" rel="noopener" target="_blank">
+        <span class="mono">business connect<br>cover story · 2024</span>
+        <div><h3>Elevating leadership through practiced heroism and adventure</h3><span class="mono award">innovative business leader of the year 2024 · nischay attri</span></div>
+        <span class="go">read the cover story →</span></a></li>
+      <li class="press__item"><a href="https://businessconnectindia.in/move-outdoors/" rel="noopener" target="_blank">
+        <span class="mono">business connect<br>the lounge interview</span>
+        <div><h3>The Move Outdoors story, in conversation with the founder</h3></div>
+        <span class="go">read the interview →</span></a></li>
+    </ul>
+  </div>
+</section>
+<section class="reads" id="journal" data-world="0.12" data-camp="camp iv" aria-labelledby="reads-h">
+  <div class="wrap">
+    <div class="reads__head">
+      <div><p class="eyebrow">the journal</p><h2 class="hl" id="reads-h" style="margin-top:16px">quick reads<span class="dot">.</span></h2></div>
+      <a class="ghost-btn" href="journal/index.html">all quick reads →</a>
+    </div>
+<!--JOURNAL:START-->
+    <div class="reads__row">
+<a class="card" href="journal/trading-asphalt-for-single-track.html">
+  <div class="img"><img src="journal/covers/trading-asphalt-for-single-track-sm.webp" alt="" width="720" height="720" loading="lazy"></div>
+  <span class="mono">training &amp; performance · 10 min read</span>
+  <h3>Trading Asphalt for Single Track</h3>
+  <p class="desc">Olympic marathon bronze medallist Molly Seidel rebuilt her training, her coach and her identity for trail ultrarunning. What durability training, fuelling and patience look like from the inside.</p>
+  <span class="mono">2 Apr 2026</span>
+</a><a class="card" href="journal/your-brain-is-your-most-untrained-muscle.html">
+  <div class="img"><img src="journal/covers/your-brain-is-your-most-untrained-muscle-sm.webp" alt="" width="720" height="720" loading="lazy"></div>
+  <span class="mono">training &amp; performance · 8 min read</span>
+  <h3>Your Brain Is Your Most Untrained Muscle</h3>
+  <p class="desc">Neuroscientist Dr. Scott Frey on the central governor, breathwork, the cognitive taper nobody does, brain HIIT under fatigue, and why your brain signals low fuel first.</p>
+  <span class="mono">1 Apr 2026</span>
+</a><a class="card" href="journal/the-missing-variable-in-mountain-athletic-performance-your-brain.html">
+  <div class="img"><img src="journal/covers/the-missing-variable-in-mountain-athletic-performance-your-brain-sm.webp" alt="" width="720" height="720" loading="lazy"></div>
+  <span class="mono">training &amp; performance · 15 min read</span>
+  <h3>The Missing Variable in Mountain Athletic Performance: Your Brain</h3>
+  <p class="desc">Why neuroscience is the next frontier for mountain and endurance athletes: brain fatigue, the central governor, arousal, breathing, cognitive tapering, training under fatigue and HRV.</p>
+  <span class="mono">28 Feb 2026</span>
+</a>
+    </div>
+<!--JOURNAL:END-->
+  </div>
+</section>
+
+<!-- ============ summit: apply ============ -->
+<style>
+  .summit{position:relative;min-height:100svh;display:grid;align-items:center;padding:140px 0 110px}
+  .summit::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 22% 50%,rgba(10,10,10,.7),transparent 75%);pointer-events:none}
+  .summit .wrap{position:relative}
+  .summit__inner{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(36px,6vw,100px);align-items:center}
+  .creed{font:800 clamp(56px,9vw,150px)/.86 var(--display);letter-spacing:-.05em;text-shadow:0 6px 40px rgba(0,0,0,.6)}
+  .summit .lead{margin-top:26px;max-width:40ch;text-shadow:0 2px 20px rgba(0,0,0,.7)}
+  .summit .contact{margin-top:30px;display:grid;gap:8px;color:var(--mist)}
+  .enquiry{display:grid;gap:14px;padding:clamp(24px,3vw,38px);border:1px solid var(--line);border-radius:22px;background:rgba(14,14,14,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .enquiry label{font:500 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:-6px}
+  .enquiry input,.enquiry select,.enquiry textarea{width:100%;font:500 16px/1.4 var(--body);color:var(--paper);background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0;border-radius:0}
+  .enquiry select{appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ffc349' stroke-width='1.5'/%3E%3C/svg%3E") right 4px center no-repeat}
+  .enquiry select option{background:#1b1b1b}
+  .enquiry input:focus,.enquiry select:focus,.enquiry textarea:focus{outline:none;border-color:var(--mango)}
+  .enquiry button{margin-top:8px;justify-self:start;border:0;cursor:pointer}
+  .enquiry .note{font-size:14px;color:var(--mango)}
+  @media (max-width:900px){.summit__inner{grid-template-columns:1fr}}
+</style>
+<section class="summit" id="apply" data-world="0.75" data-camp="summit">
+  <div class="wrap summit__inner">
+    <div>
+      <p class="eyebrow">summit · 7,000 m</p>
+      <h2 class="creed" style="margin-top:18px">don't die curious<span class="dot">.</span></h2>
+      <p class="lead">The next Evolution cohort is forming. Tell us who you are and what you want from the mountains.</p>
+      <p class="contact mono"><span>mail@moveoutdoors.org</span><span>+91 81306 00281</span><span>dwarka, new delhi</span></p>
+    </div>
+    <form class="enquiry" id="enquiry" novalidate>
+      <label for="f-name">name</label>
+      <input id="f-name" name="name" autocomplete="name" required>
+      <label for="f-email">email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required>
+      <label for="f-phone">phone (optional)</label>
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+      <label for="f-topic">i'm writing about</label>
+      <select id="f-topic" name="topic">
+        <option value="apply">applying to the next Evolution cohort</option>
+        <option value="essentials">receiving the Evolution Essentials</option>
+        <option value="organisation">a program for my organisation</option>
+        <option value="other">something else</option>
+      </select>
+      <label for="f-msg">a few lines about you</label>
+      <textarea id="f-msg" name="message" rows="3"></textarea>
+      <button class="apply" type="submit">send</button>
+      <p class="note" id="f-note" hidden aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<!-- ============ partners & associations ============ -->
+<style>
+  .partners{padding:clamp(70px,8vw,120px) 0 clamp(70px,8vw,110px);background:rgba(12,12,12,.86);border-top:1px solid var(--line)}
+  .partners h2{font-size:clamp(36px,4.6vw,72px);margin-top:16px}
+  .partners p.sub{margin-top:16px;color:var(--mist);max-width:52ch}
+  .plist{--pc:6;--cg:clamp(18px,2.4vw,40px);list-style:none;margin:clamp(44px,5vw,70px) 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:clamp(34px,4vw,60px) var(--cg)}
+  .plist li{flex:0 0 calc((100% - (var(--pc) - 1) * var(--cg)) / var(--pc));min-width:0}
+  .plist li{display:grid;gap:16px;justify-items:center;text-align:center;min-width:0}
+  .pt{height:clamp(84px,8vw,120px);width:100%}
+  .pt img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .6s var(--ease)}
+  .plist li:hover .pt img{transform:scale(1.05)}
+  .plist .mono{letter-spacing:.12em;line-height:1.5;overflow-wrap:anywhere}
+  @media (max-width:1100px){.plist{--pc:4}}
+  @media (max-width:600px){.plist{--pc:2}.plist .mono{font-size:10px}.pt{height:80px}}
+</style>
+<section class="partners" id="partners" data-world="0.12" data-camp="camp iv" aria-labelledby="partners-h">
+  <div class="wrap">
+    <p class="eyebrow">partners &amp; associations</p>
+    <h2 class="hl" id="partners-h">in good company<span class="dot">.</span></h2>
+    <p class="sub">The institutions, federations and races we work with, learn from and train for.</p>
+    <ul class="plist">
+      <li><div class="pt"><img src="img/partners/navy.webp" alt="Indian Navy crest" width="132" height="240" decoding="async"></div><span class="mono">Indian Navy</span></li>
+      <li><div class="pt"><img src="img/partners/tsaf.webp" alt="Tata Steel Adventure Foundation logo" width="132" height="125" decoding="async"></div><span class="mono">Tata Steel Adventure Foundation</span></li>
+      <li><div class="pt"><img src="img/partners/tata-steel.webp" alt="Tata Steel logo" width="800" height="105" decoding="async"></div><span class="mono">Tata Steel</span></li>
+      <li><div class="pt"><img src="img/partners/imf.webp" alt="Indian Mountaineering Foundation logo" width="223" height="224" decoding="async"></div><span class="mono">Indian Mountaineering Foundation</span></li>
+      <li><div class="pt"><img src="img/partners/nim.webp" alt="Nehru Institute of Mountaineering logo" width="316" height="316" decoding="async"></div><span class="mono">Nehru Institute of Mountaineering</span></li>
+      <li><div class="pt"><img src="img/partners/hmi.webp" alt="Himalayan Mountaineering Institute logo" width="200" height="200" decoding="async"></div><span class="mono">Himalayan Mountaineering Institute</span></li>
+      <li><div class="pt"><img src="img/partners/jim.webp" alt="Jawahar Institute of Mountaineering &amp; Winter Sports logo" width="204" height="203" decoding="async"></div><span class="mono">Jawahar Institute of Mountaineering &amp; Winter Sports</span></li>
+      <li><div class="pt"><img src="img/partners/endurance-wide.webp" alt="Endurance India logo" width="640" height="244" decoding="async"></div><span class="mono">Endurance India</span></li>
+      <li><div class="pt"><img src="img/partners/itra.webp" alt="ITRA National League logo" width="285" height="400" decoding="async"></div><span class="mono">ITRA National League</span></li>
+      <li><div class="pt"><img src="img/partners/arfi.webp" alt="Adventure Racing Federation of India logo" width="367" height="185" decoding="async"></div><span class="mono">Adventure Racing Federation of India</span></li>
+      <li><div class="pt"><img src="img/partners/sudraid.webp" alt="Sud Raid 2025 · World Cup Final logo" width="640" height="206" decoding="async"></div><span class="mono">Sud Raid 2025 · World Cup Final</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ footer ============ -->
+<style>
+.foot{position:relative;overflow:hidden;padding:clamp(80px,10vw,150px) 0 calc(30px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(12,12,12,.82)}
+.foot::before{content:"";position:absolute;left:72%;top:46%;width:min(1100px,120vw);aspect-ratio:1.6;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,195,73,.075),rgba(255,195,73,0) 70%);pointer-events:none}
+.foot .wrap{position:relative}
+.foot .foot__k{margin:0;font-size:11px;color:var(--faint)}
+.foot .foot__sig{margin:18px 0 0;font:800 clamp(58px,11.5vw,196px)/.84 var(--display);letter-spacing:-.055em;color:var(--paper);opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.foot.on .foot__sig{opacity:1;transform:none}
+.foot__ridge{margin-top:clamp(26px,4vw,60px)}
+.foot__ridge svg{display:block;width:100%;height:auto;overflow:visible}
+.foot__ridge path{fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.foot__ridge .rl{stroke:rgba(246,244,239,.3);stroke-width:1.5;transition:stroke-dashoffset 2.2s cubic-bezier(.3,.6,.2,1) .2s}
+.foot__ridge .rg{stroke-width:2.2;transition:stroke-dashoffset 2.6s cubic-bezier(.3,.6,.2,1) .35s}
+.foot__ridge .rgb{stroke-width:7;opacity:.85}
+.foot.on .foot__ridge path{stroke-dashoffset:0}
+.foot__ridge .bc{fill:var(--paper);opacity:0;transition:opacity .5s .2s}
+.foot__ridge .sm{fill:var(--mango);opacity:0;transition:opacity .6s 2.4s;filter:drop-shadow(0 0 8px rgba(255,195,73,.9))}
+.foot__ridge .sm-ring{fill:none;stroke:var(--mango);stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center}
+.foot.on .foot__ridge .bc,.foot.on .foot__ridge .sm{opacity:1}
+.foot.on .foot__ridge .sm-ring{animation:fring 2.8s 2.6s ease-out infinite}
+@keyframes fring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(4.2)}}
+.foot__legend{display:flex;justify-content:space-between;gap:18px;margin-top:14px;color:var(--faint);font-size:10.5px}
+.foot__legend span{display:inline-flex;align-items:center;gap:9px}
+.foot__legend i{width:7px;height:7px;border-radius:50%;flex:none}
+.foot__legend i.b{background:var(--paper)}
+.foot__legend i.s{background:var(--mango);box-shadow:0 0 10px rgba(255,195,73,.9)}
+.foot__reach{display:grid;grid-template-columns:1.25fr 1fr 1fr;margin-top:clamp(50px,6vw,90px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.foot__reach .r{display:flex;flex-direction:column;gap:14px;padding:30px clamp(18px,2.4vw,36px) 34px;border-left:1px solid var(--line);color:inherit;text-decoration:none;transition:background .4s}
+.foot__reach .r:first-child{border-left:0;padding-left:0}
+.foot .foot__reach .v{font:650 clamp(22px,2.3vw,36px)/1.05 var(--display);letter-spacing:-.03em;color:var(--paper);overflow-wrap:anywhere;transition:color .3s}
+.foot__reach .v b{display:inline-block;margin-left:.3em;font-weight:400;color:var(--mango);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.foot__reach a.r:hover .v{color:var(--mango)}
+.foot__reach a.r:hover .v b{transform:translate(4px,-4px)}
+.foot__reach .sub{color:var(--faint);font-size:14px}
+.foot__top{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:36px;align-items:start;margin-top:clamp(50px,6vw,80px)}
+.foot__top img{width:170px;height:auto}
+.foot h4{margin:0 0 16px;font:500 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.foot p,.foot a{color:var(--mist);font-size:15px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.foot ul a,.foot__base a{transition:color .3s}
+.foot ul a:hover,.foot__base a:hover{color:var(--mango)}
+.foot__base{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.foot__base a.up{font:inherit;letter-spacing:inherit;color:var(--faint)}
+@media (max-width:900px){
+  .foot__reach{grid-template-columns:1fr}
+  .foot__reach .r{border-left:0;padding:24px 0 26px;border-top:1px solid var(--line)}
+  .foot__reach .r:first-child{border-top:0}
+  .foot__top{grid-template-columns:1fr 1fr}.foot__top>div:first-child{grid-column:1/-1}
+  .foot__legend{flex-direction:column;gap:8px}
+  .foot__legend span:last-child{flex-direction:row-reverse;justify-content:flex-end}
+  .foot__base{flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){.foot__sig,.foot__ridge path,.foot__ridge circle{transition:none!important;animation:none!important}}
+</style>
+<footer class="foot" data-world="0.25" data-camp="summit">
+  <div class="wrap">
+    <p class="mono foot__k">the last word</p>
+    <p class="foot__sig" aria-label="don't die curious.">don&rsquo;t die<br>curious<span class="dot">.</span></p>
+    <div class="foot__ridge" aria-hidden="true">
+      <svg viewBox="0 0 1200 160" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <linearGradient id="fglow" x1="0" x2="1200" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#ffc349" stop-opacity="0"/>
+            <stop offset=".45" stop-color="#ffc349" stop-opacity=".25"/>
+            <stop offset=".723" stop-color="#ffc349" stop-opacity="1"/>
+            <stop offset=".92" stop-color="#ffc349" stop-opacity=".15"/>
+            <stop offset="1" stop-color="#ffc349" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="fblur" x="-10%" y="-60%" width="120%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+        </defs>
+        <path class="rl" pathLength="1" d="M0 152 L38 146 L70 149 L112 138 L150 141 L196 124 L228 129 L262 108 L292 118 L330 112 L372 126 L410 104 L446 112 L488 86 L516 96 L548 92 L590 112 L626 101 L664 110 L702 84 L736 92 L772 60 L796 70 L826 38 L846 46 L868 20 L892 44 L916 36 L944 62 L972 56 L1004 82 L1036 74 L1070 98 L1102 92 L1140 114 L1172 110 L1200 124"/>
+        <path class="rg rgb" pathLength="1" d="M0 152 L38 146 L70 149 L112 138 L150 141 L196 124 L228 129 L262 108 L292 118 L330 112 L372 126 L410 104 L446 112 L488 86 L516 96 L548 92 L590 112 L626 101 L664 110 L702 84 L736 92 L772 60 L796 70 L826 38 L846 46 L868 20 L892 44 L916 36 L944 62 L972 56 L1004 82 L1036 74 L1070 98 L1102 92 L1140 114 L1172 110 L1200 124" stroke="url(#fglow)" filter="url(#fblur)"/>
+        <path class="rg" pathLength="1" d="M0 152 L38 146 L70 149 L112 138 L150 141 L196 124 L228 129 L262 108 L292 118 L330 112 L372 126 L410 104 L446 112 L488 86 L516 96 L548 92 L590 112 L626 101 L664 110 L702 84 L736 92 L772 60 L796 70 L826 38 L846 46 L868 20 L892 44 L916 36 L944 62 L972 56 L1004 82 L1036 74 L1070 98 L1102 92 L1140 114 L1172 110 L1200 124" stroke="url(#fglow)"/>
+        <circle class="bc" cx="38" cy="146" r="4"/>
+        <circle class="sm-ring" cx="868" cy="20" r="6"/>
+        <circle class="sm" cx="868" cy="20" r="4.5"/>
+      </svg>
+    </div>
+    <div class="foot__legend mono"><span><i class="b"></i>base camp &middot; dwarka, new delhi &middot; 216 m</span><span>the field &middot; the himalaya<i class="s"></i></span></div>
+
+    <div class="foot__reach">
+      <a class="r" href="mailto:mail@moveoutdoors.org"><span class="mono">write</span><span class="v">mail@moveoutdoors.org<b>&nearr;</b></span></a>
+      <a class="r" href="tel:+918130600281"><span class="mono">call</span><span class="v">+91 81306 00281<b>&nearr;</b></span></a>
+      <div class="r"><span class="mono">base camp</span><span class="v">Dwarka, New Delhi</span><span class="sub">India</span></div>
+    </div>
+
+    <div class="foot__top">
+      <div><a href="index.html" aria-label="Move Outdoors home"><img src="img/logo-on-dark.webp" alt="Move Outdoors" width="1400" height="767" loading="lazy"></a></div>
+      <div><h4 aria-level="2">programmes</h4><ul>
+        <li><a href="evolution/index.html">evolution</a></li>
+        <li><a href="airborne/index.html">airborne</a></li>
+        <li><a href="winterdance/index.html">winterdance</a></li>
+        <li><a href="cadence/index.html">cadence</a></li>
+        <li><a href="windhorse/index.html">windhorse</a></li>
+      </ul></div>
+      <div><h4 aria-level="2">read</h4><ul>
+        <li><a href="journal/index.html">the journal</a></li>
+        <li><a href="journal/topics/heros-journey.html">the hero&rsquo;s journey</a></li>
+        <li><a href="index.html#founder">the founder</a></li>
+        <li><a href="index.html#apply">apply</a></li>
+        <li><a href="legal/index.html">legal &amp; privacy</a></li>
+      </ul></div>
+      <div><h4 aria-level="2">follow</h4><ul>
+        <li><a href="https://www.instagram.com/move_outdoors/">instagram</a></li>
+        <li><a href="https://www.youtube.com/channel/UCOdVkqUopPR4JJM2K2Oq7Ow">youtube</a></li>
+        <li><a href="https://www.linkedin.com/company/move-medium/">linkedin</a></li>
+        <li><a href="https://www.x.com/move_outdoors">x</a></li>
+        <li><a href="https://www.facebook.com/105923127999444">facebook</a></li>
+      </ul></div>
+    </div>
+    <div class="foot__base mono"><span>&copy; 2026 move outdoors</span><span>made by hand in new delhi</span><a href="#" class="up" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">back to base &uarr;</a></div>
+  </div>
+  <script>(function(){var f=document.currentScript.parentNode;if(!('IntersectionObserver' in window)){f.classList.add('on');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){f.classList.add('on');o.disconnect()}},{threshold:.12});o.observe(f)})();</script>
+</footer>
+
+<script src="world.js"></script>
+<script>
+(function () {
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var desktop = function () { return innerWidth > 900; };
+
+  /* header + menu */
+  var bar = $("#bar"), burger = $("#burger"), sheet = $("#sheet");
+  burger.addEventListener("click", function () {
+    var open = sheet.hidden; sheet.hidden = !open; burger.setAttribute("aria-expanded", String(open)); burger.textContent = open ? "close" : "menu";
+  });
+  $$("a", sheet).forEach(function (a) { a.addEventListener("click", function () { sheet.hidden = true; burger.setAttribute("aria-expanded", "false"); burger.textContent = "menu"; }); });
+
+  /* altimeter ticks */
+  var ticks = $("#ticks"), TOP = 7000, BASE = 216;
+  for (var m = 1000; m <= 7000; m += 1000) {
+    var t = document.createElement("div"); t.className = "tick"; t.style.bottom = (m / TOP * 100) + "%";
+    t.innerHTML = "<span>" + (m / 1000) + "k</span>"; ticks.appendChild(t);
+  }
+
+  /* manifesto: split into words, light them as the reader moves through */
+  var man = $("#manifesto"), words = [];
+  (function split(node, mango) {
+    Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+      if (c.nodeType === 3) {
+        var frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(function (w) {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+          var s = document.createElement("span"); s.className = "w" + (mango ? " m" : ""); s.textContent = w; frag.appendChild(s); words.push(s);
+        });
+        c.parentNode.replaceChild(frag, c);
+      } else if (c.nodeType === 1) split(c, mango || c.hasAttribute("data-m"));
+    });
+  })(man, false);
+
+  /* field reel: frames glide sideways, each photograph drifting inside its frame */
+  var reel = $("#field"), reelTrack = $("#reelTrack"), frs = $$(".fr", reelTrack), frImgs = frs.map(function (f) { return f.querySelector("img"); });
+  var rfill = $("#rfill"), rcount = $("#rcount"), reelHead = $(".reel__head"), RW = 0, frX = [];
+  function layoutReel() {
+    RW = reelTrack.scrollWidth; frX = frs.map(function (f) { return f.offsetLeft + f.offsetWidth / 2; });
+    if (!reduce) reel.style.height = ((RW - innerWidth) / 1.5 + innerHeight * 1.1) + "px";
+  }
+  layoutReel();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layoutReel(); layoutYear(); onScroll(); });
+
+  /* evolution: the year as a long mountain profile, traversed sideways like the journey */
+  var yearx = $("#yearx"), yearTrack = $("#yearTrack"), svg = $("#yearSvg"), ymonth = $("#ymonth"), ynote = $("#ynote"), yfill = $("#yfill");
+  var YW = 0, YL = 0, ysamples = [], ymk = [], yl, ytip, yLoad = [];
+  for (var wk = 0; wk <= 52; wk++) {
+    var x = wk / 52, load;
+    if (x < 0.9) load = 0.1 + 0.48 * Math.pow(x / 0.9, 1.15) + 0.035 * Math.sin(wk * 1.7) - (wk % 4 === 3 ? 0.06 : 0);
+    else { var k = (x - 0.9) / 0.1;      /* the climb: a 6,000 m summit, a short rest, then the 7,000 m summit */
+      load = 0.58 + 0.24 * Math.sin(Math.min(1, k / 0.42) * Math.PI / 2) - (k > 0.42 && k < 0.62 ? 0.14 * Math.sin((k - 0.42) / 0.2 * Math.PI) : 0) + (k >= 0.62 ? 0.18 * Math.sin(Math.min(1, (k - 0.62) / 0.38) * Math.PI / 2) : 0); }
+    yLoad.push(load);
+  }
+  var MARKS = [[3, "assessment & base", "where you start", true], [13, "meetup i", "mountain endurance, lower himalaya", true], [31, "meetup ii · winterdance", "glacier travel, technical skill", true]];
+  function smooth(p) {
+    var d = "M" + p[0][0].toFixed(1) + " " + p[0][1].toFixed(1);
+    for (var i = 0; i < p.length - 1; i++) {
+      var p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+      d += " C" + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + " " + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + " " + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + " " + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + " " + p2[0].toFixed(1) + " " + p2[1].toFixed(1);
+    }
+    return d;
+  }
+  /* points along the drawn curve, computed from the same cubic segments the path uses (fast; no per-point DOM queries) */
+  function curveSamples(p, n, Ltrue) {
+    var r = function (v) { return Math.round(v * 10) / 10; }, poly = [[r(p[0][0]), r(p[0][1])]], cum = [0], STEPS = 32;
+    for (var i = 0; i < p.length - 1; i++) {
+      var p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+      var ax = poly[poly.length - 1][0], ay = poly[poly.length - 1][1],
+          bx = r(p1[0] + (p2[0] - p0[0]) / 6), by = r(p1[1] + (p2[1] - p0[1]) / 6),
+          cx = r(p2[0] - (p3[0] - p1[0]) / 6), cy = r(p2[1] - (p3[1] - p1[1]) / 6), dx = r(p2[0]), dy = r(p2[1]);
+      for (var s = 1; s <= STEPS; s++) {
+        var t = s / STEPS, u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, e = t * t * t;
+        var x = a * ax + b * bx + c * cx + e * dx, y = a * ay + b * by + c * cy + e * dy, q = poly[poly.length - 1];
+        cum.push(cum[cum.length - 1] + Math.sqrt((x - q[0]) * (x - q[0]) + (y - q[1]) * (y - q[1]))); poly.push([x, y]);
+      }
+    }
+    var Lf = cum[cum.length - 1] || 1, out = [], j = 1;
+    for (var k = 0; k <= n; k++) {
+      var want = Lf * k / n; while (j < cum.length - 1 && cum[j] < want) j++;
+      var seg = cum[j] - cum[j - 1] || 1, f = Math.min(1, Math.max(0, (want - cum[j - 1]) / seg)), A = poly[j - 1], B = poly[j];
+      out.push([A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f, Ltrue * k / n]);
+    }
+    return out;
+  }
+  function layoutYear() {
+    var vw = innerWidth, vh = innerHeight, X0 = vw * (desktop() ? 0.42 : 0.5), span = Math.max(2400, vw * (desktop() ? 3.4 : 5.2));
+    YW = X0 + span + vw * 0.45;
+    var Yb = vh * 0.8, Yt = vh * (desktop() ? 0.3 : 0.38), pts = yLoad.map(function (l, i) { return [X0 + i / 52 * span, Yb - l * (Yb - Yt)]; });
+    svg.setAttribute("width", YW); svg.setAttribute("height", vh); svg.setAttribute("viewBox", "0 0 " + YW + " " + vh); yearTrack.style.width = YW + "px";
+    var d = smooth(pts), g = "", mk = "";
+    for (var m = 0; m < 12; m++) {
+      var mx = X0 + m / 12 * span;
+      g += '<line x1="' + mx + '" x2="' + mx + '" y1="' + (Yt - 60) + '" y2="' + (Yb + 6) + '"/>';
+      g += '<text class="mnum" x="' + (mx + 14) + '" y="' + (Yb - 10) + '">' + (m < 9 ? "0" : "") + (m + 1) + '</text>';
+      g += '<text class="mlab" x="' + (mx + 16) + '" y="' + (Yb + 34) + '">month ' + (m + 1) + (m === 11 ? " · the climb" : "") + '</text>';
+    }
+    MARKS.forEach(function (q) { var p = pts[q[0]], ty = p[1] - 92;
+      mk += '<g class="mk" data-wk="' + q[0] + '"><line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + p[0] + '" y2="' + (p[1] - 70) + '"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="7"/><text x="' + (p[0] - 6) + '" y="' + ty + '">' + q[1] + '</text><text class="s" x="' + (p[0] - 6) + '" y="' + (ty + 22) + '">' + q[2] + '</text></g>'; });
+    var A = pts[49], B = pts[52];
+    svg.innerHTML = '<defs><linearGradient id="yearFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc349" stop-opacity=".2"/><stop offset="1" stop-color="#ffc349" stop-opacity="0"/></linearGradient></defs>' +
+      '<g class="mgrid">' + g + '</g><path class="area" d="' + d + " L" + pts[52][0] + " " + Yb + " L" + X0 + " " + Yb + ' Z"/><path class="pro-ghost" d="' + d + '"/><path class="pro" id="yearLine" d="' + d + '"/>' + mk +
+      '<g class="peak"><g class="mk" data-wk="49"><circle cx="' + A[0] + '" cy="' + A[1] + '" r="7"/><text x="' + (A[0] - 18) + '" y="' + (A[1] - 22) + '" text-anchor="end">6,000 m</text></g>' +
+      '<g class="mk" data-wk="52"><circle cx="' + B[0] + '" cy="' + B[1] + '" r="8"/><text x="' + (B[0] + 20) + '" y="' + (B[1] - 22) + '">7,000 m</text></g></g><circle class="tip" id="ytip" r="6"/>';
+    yl = $("#yearLine"); ytip = $("#ytip"); YL = yl.getTotalLength(); yl.style.strokeDasharray = YL;
+    ysamples = curveSamples(pts, 600, YL);
+    ymk = $$(".mk", svg).map(function (n) { var w = +n.getAttribute("data-wk"); return [n, pts[w][0], w]; });
+    yearx.X0 = X0; yearx.span = span;
+    if (!reduce) yearx.style.height = (YW - vw + vh * 1.15) + "px";
+  }
+  function yAt(x) { var lo = 0, hi = ysamples.length - 1; if (x <= ysamples[0][0]) return ysamples[0]; if (x >= ysamples[hi][0]) return ysamples[hi];
+    while (hi - lo > 1) { var m = (lo + hi) >> 1; if (ysamples[m][0] < x) lo = m; else hi = m; }
+    var a = ysamples[lo], b = ysamples[hi], f = (x - a[0]) / (b[0] - a[0] || 1); return [x, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f]; }
+  layoutYear();
+
+  /* the ascent: one frame handler for the world, altimeter, words, route and profile */
+  var sections = $$("[data-world]"), alt = $("#alt"), camp = $("#camp"), fill = $("#fill"), now = $("#now"), read = $("#read");
+  var ethos = $("#ethos");
+  var ticking = false;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function frame() {
+    ticking = false;
+    var vh = innerHeight, y = scrollY, max = Math.max(1, document.documentElement.scrollHeight - vh);
+    var p = clamp(y / max);
+    if (window.MOWorld) window.MOWorld.setProgress(p);
+    bar.classList.toggle("solid", y > 40);
+
+    /* which section owns the middle of the screen */
+    var mid = vh * 0.5, cur = sections[0];
+    for (var i = 0; i < sections.length; i++) { var r = sections[i].getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) { cur = sections[i]; break; } }
+    if (window.MOWorld) window.MOWorld.setIntensity(parseFloat(cur.getAttribute("data-world")));
+    camp.textContent = cur.getAttribute("data-camp");
+
+    /* altimeter: from Delhi's 216 m to 7,000 m at the summit */
+    var a = BASE + (TOP - BASE) * (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
+    alt.textContent = (Math.round(a / 10) * 10).toLocaleString("en-IN");
+    var f = (a / TOP * 100).toFixed(2) + "%";
+    fill.style.height = f; now.style.bottom = f; read.style.bottom = desktop() ? f : "";
+
+    /* manifesto */
+    var er = ethos.getBoundingClientRect(), ep = clamp((-er.top + vh * 0.15) / (er.height - vh * 0.9));
+    var lit = reduce ? words.length : Math.round(ep * words.length * 1.08);
+    for (var w = 0; w < words.length; w++) words[w].classList.toggle("lit", w < lit);
+
+    /* field reel */
+    var rr = reel.getBoundingClientRect();
+    if (!reduce && rr.bottom > 0 && rr.top < vh) {
+      var rp = clamp(-rr.top / Math.max(1, reel.offsetHeight - vh)), roff = rp * Math.max(0, RW - innerWidth);
+      reelTrack.style.transform = "translate3d(" + (-roff).toFixed(1) + "px,0,0)";
+      var near = 0, best = 1e9;
+      for (var q = 0; q < frs.length; q++) {
+        var c = frX[q] - roff - innerWidth / 2;
+        if (Math.abs(c) < best) { best = Math.abs(c); near = q; }
+      }
+      rfill.style.width = (rp * 100).toFixed(2) + "%";
+      reelHead.style.opacity = (1 - clamp((rp - 0.02) / 0.1)).toFixed(3);
+      rcount.textContent = (near + 1 < 10 ? "0" : "") + (near + 1) + " / " + frs.length;
+    }
+
+    /* evolution year: sideways */
+    var yr = yearx.getBoundingClientRect();
+    if (yr.bottom > 0 && yr.top < vh) {
+      var yp = reduce ? 1 : clamp(-yr.top / Math.max(1, yearx.offsetHeight - vh)), yoff = reduce ? 0 : yp * Math.max(0, YW - innerWidth);
+      if (!reduce) yearTrack.style.transform = "translate3d(" + (-yoff).toFixed(1) + "px,0,0)";
+      var ytx = reduce ? YW : yoff + innerWidth * (desktop() ? 0.6 : 0.62), Y = yAt(ytx);
+      yl.style.strokeDashoffset = (YL - Y[2]).toFixed(1);
+      ytip.setAttribute("cx", Y[0].toFixed(1)); ytip.setAttribute("cy", Y[1].toFixed(1));
+      var mo = Math.max(1, Math.min(12, Math.floor((ytx - yearx.X0) / yearx.span * 12) + 1)), note = "assessment & base · where you start";
+      ymk.forEach(function (q) { var on = ytx >= q[1] - 2; q[0].classList.toggle("on", on); });
+      var wkNow = (ytx - yearx.X0) / yearx.span * 52;
+      if (wkNow >= 13) note = "meetup i · mountain endurance, lower himalaya";
+      if (wkNow >= 31) note = "meetup ii · winterdance · glacier travel, technical skill";
+      if (wkNow >= 40) note = "the build to the climb";
+      if (wkNow >= 48) note = "the climb · a 6,000 m peak";
+      if (wkNow >= 51.5) note = "the climb · then a 7,000 m peak";
+      ymonth.textContent = (mo < 10 ? "0" : "") + mo; ynote.textContent = note;
+      yfill.style.width = (yp * 100).toFixed(2) + "%";
+    }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  addEventListener("scroll", onScroll, { passive: true });
+  var lastW = innerWidth, lastH = innerHeight;
+  addEventListener("resize", function () {
+    /* phone toolbars resize the viewport by a few dozen pixels while scrolling: only re-lay the route for real changes */
+    if (innerWidth !== lastW || Math.abs(innerHeight - lastH) > 140) { lastW = innerWidth; lastH = innerHeight; layoutReel(); layoutYear(); }
+    onScroll();
+  });
+  frame();
+
+  /* enquiry: opens the visitor's own email app with the message written out to mail@moveoutdoors.org */
+  $$("[data-topic]").forEach(function (a) { a.addEventListener("click", function () { $("#f-topic").value = a.getAttribute("data-topic"); }); });
+  $("#enquiry").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target, note = $("#f-note"), name = $("#f-name").value.trim(), email = $("#f-email").value.trim();
+    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { note.textContent = "Please add your name and a valid email address."; note.hidden = false; return; }
+    var sel = $("#f-topic"), topic = sel.options[sel.selectedIndex].text, phone = $("#f-phone").value.trim(), msg = $("#f-msg").value.trim();
+    var body = "Name: " + name + "\nEmail: " + email + (phone ? "\nPhone: " + phone : "") + "\nWriting about: " + topic + "\n\n" + msg;
+    location.href = "mailto:mail@moveoutdoors.org?subject=" + encodeURIComponent("Enquiry: " + topic + " — " + name) + "&body=" + encodeURIComponent(body);
+    note.textContent = "Your email app should now open with your message ready to send. If it doesn't, write to mail@moveoutdoors.org.";
+    note.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
