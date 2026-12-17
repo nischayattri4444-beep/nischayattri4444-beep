@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Move Outdoors — Himalayan expeditions and mountain training</title>
-<meta name="claude:search" content="Homepage design for Move Outdoors, an artisanal adventure house in New Delhi. A living 3D topographic world of glowing contour lines fills the background, the camera climbs as you scroll while an altimeter counts from 216 m to 7,000 m, and the page tells the company's story, the hero's journey as a glowing line travelling one turning circle through twelve stages, its year-long Evolution mountain-training program, the founder, and an application form. Dark, cinematic, mango-yellow accents, resembling a premium expedition brand site.">
+<meta name="claude:search" content="Homepage design for Move Outdoors, an artisanal adventure house rooted in the Himalaya. A living 3D topographic world of glowing contour lines fills the background, the camera climbs as you scroll while an altimeter counts from sea level to 8,848 m, and the page tells the company's story, the hero's journey as a glowing line travelling one turning circle through twelve stages, its year-long Evolution mountain-training program, the founder, and direct contact by WhatsApp, phone or email. Dark, cinematic, mango-yellow accents, resembling a premium expedition brand site.">
 <meta name="description" content="India&#x27;s first athletic outdoor education company. Himalayan expeditions, ice climbing in Ladakh, paragliding in Bir and a year of mountain athlete training.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#121212">
@@ -47,7 +47,23 @@
   main,footer{position:relative;z-index:1}
   :focus-visible{outline:2px solid var(--mango);outline-offset:3px;border-radius:4px}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* get in touch: whatsapp, call, write (no forms) */
+.reach{display:grid;gap:0;max-width:760px;container-type:inline-size}
+.reach__row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:10px 18px;padding:24px 0;color:inherit;text-decoration:none;transition:color .3s}
+.reach__row::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(246,244,239,.22) 18%,rgba(246,244,239,.22) 82%,transparent)}
+.reach__row:first-child::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(246,244,239,.22) 18%,rgba(246,244,239,.22) 82%,transparent)}
+.reach__k{grid-column:1/-1;font:500 11px/1.4 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--acc,var(--mango))}
+.reach__v{font:700 clamp(20px,2.1vw,30px)/1.15 var(--display,inherit);letter-spacing:-.01em;white-space:nowrap}
+.reach__go{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.6;white-space:nowrap;transition:opacity .3s,transform .3s}
+.reach__go i{font-style:normal;display:inline-block;transition:transform .3s}
+.reach__row:hover .reach__v,.reach__row:focus-visible .reach__v{color:var(--acc,var(--mango))}
+.reach__row:hover .reach__go{opacity:1}.reach__row:hover .reach__go i{transform:translateX(4px)}
+.reach__row--wa .reach__v{color:var(--acc,var(--mango))}
+@container (max-width:520px){.reach__go{font-size:0;letter-spacing:0}.reach__go i{font-size:18px;opacity:.9}}
+@media (max-width:640px){.reach__row{gap:8px 12px;padding:20px 0}.reach__v{font-size:19px}.reach__go{font-size:11px}}
 </style>
+<link rel="stylesheet" href="css/fades.css">
 </head>
 <body>
 <canvas id="world" aria-hidden="true"></canvas>
@@ -82,11 +98,11 @@
     <a href="#founder">founder</a>
     <a href="journal/index.html">journal</a>
   </nav>
-  <a class="apply" href="#apply">apply</a>
+  <a class="apply" href="#apply">get in touch</a>
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="sheet">menu</button>
 </header>
 <nav class="sheet" id="sheet" hidden aria-label="Menu">
-  <a href="#ethos">ethos</a><a href="evolution/index.html">evolution</a><a href="airborne/index.html">airborne</a><a href="winterdance/index.html">winterdance</a><a href="cadence/index.html">cadence</a><a href="windhorse/index.html">windhorse</a><a href="#founder">founder</a><a href="journal/index.html">journal</a><a href="#apply">apply</a>
+  <a href="#ethos">ethos</a><a href="evolution/index.html">evolution</a><a href="airborne/index.html">airborne</a><a href="winterdance/index.html">winterdance</a><a href="cadence/index.html">cadence</a><a href="windhorse/index.html">windhorse</a><a href="#founder">founder</a><a href="journal/index.html">journal</a><a href="#apply">get in touch</a>
 </nav>
 
 <!-- ============ altimeter ============ -->
@@ -112,7 +128,7 @@
   <div class="ticks" id="ticks"></div>
   <div class="fill" id="fill"></div>
   <div class="now" id="now"></div>
-  <div class="read" id="read"><span><b id="alt">216</b> m</span><em id="camp">base · new delhi</em></div>
+  <div class="read" id="read"><span><b id="alt">0</b> m</span><em id="camp">home · sea level</em></div>
 </aside>
 
 <main>
@@ -140,16 +156,16 @@
   @media (max-width:900px){.hero h1{width:min(78vw,420px)}
     .hero__line{flex-direction:column;gap:12px;font-size:10px;letter-spacing:.22em}.hero__line i{width:24px}.hero__foot .mono:last-child{display:none}.reg{display:none}.hero__foot{justify-content:center}.hero__foot .mono:first-child{display:none}}
 </style>
-<section class="hero" id="base" data-world="0.9" data-camp="base · new delhi">
+<section class="hero" id="base" data-world="0.9" data-camp="home · sea level">
   <span class="reg r1" aria-hidden="true"></span><span class="reg r2" aria-hidden="true"></span>
   <div class="hero__inner">
     <h1 class="rise d1"><img src="img/logo-on-dark.webp" srcset="img/logo-on-dark-720.webp 720w, img/logo-on-dark-1080.webp 1080w, img/logo-on-dark.webp 1400w" sizes="(max-width: 900px) 92vw, 50vw" alt="Move Outdoors. Don't die curious." width="1400" height="767" fetchpriority="high"></h1>
-    <p class="hero__line rise d2">an artisanal adventure house <i></i> new delhi, india</p>
+    <p class="hero__line rise d2">an artisanal adventure house <i></i> the himalaya, india</p>
   </div>
   <div class="hero__foot rise d3">
-    <span class="mono">28.58° n · 77.05° e</span>
+    <span class="mono" title="Shivling, Gangotri National Park, Garhwal Himalaya">30.88° n · 79.06° e</span>
     <a class="cue" href="#ethos"><span>begin the ascent</span><i></i></a>
-    <span class="mono">base · 216 m</span>
+    <span class="mono">home · sea level</span>
   </div>
 </section>
 
@@ -167,7 +183,7 @@
 <section class="ethos" id="ethos" data-world="0.14" data-camp="camp i">
   <div class="ethos__pin">
     <p class="eyebrow">the ethos</p>
-    <p class="manifesto" id="manifesto">adventure is the answer to the modern human being's search for meaning. it is the most powerful, and so the most defining, experience of a human life. <span data-m>we are artisanal.</span> we craft the most significant journey you will ever undertake, and we do it with love, passion and professionalism.</p>
+    <p class="manifesto" id="manifesto">adventure is the answer to the modern human being's search for meaning. it is the most powerful, and so the most defining, experience of a human life. <span data-m>we are artisanal.</span> we craft the most significant journey you will ever undertake, and we do it the way it needs to be done, with love, passion, style and professionalism.</p>
   </div>
 </section>
 
@@ -514,8 +530,8 @@
     pts = []; cum = [0];
     for (var t = 0; t <= 360.0001; t += STEP) { pts.push(P(t)); if (pts.length > 1) { var a = pts[pts.length - 2], b = pts[pts.length - 1]; cum.push(cum[cum.length - 1] + Math.hypot(b[0] - a[0], b[1] - a[1])); } }
     var d = "M" + pts.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" L");
-    ln.setAttribute("d", d); gl.setAttribute("d", d);
-    var L = cum[cum.length - 1]; ln.style.strokeDasharray = gl.style.strokeDasharray = L + " " + L;
+    /* the line is drawn only as far as the dot (no dash trick: large, magnified dashes mis-render on big Retina screens) */
+    ptStr = pts.map(function (p) { return p[0].toFixed(1) + " " + p[1].toFixed(1); }); lastN = -1;
     thr.setAttribute("x1", -1.5 * R); thr.setAttribute("x2", 1.5 * R); thr.setAttribute("y1", 0); thr.setAttribute("y2", 0); thr.setAttribute("vector-effect", "non-scaling-stroke");
     tk.setAttribute("transform", "translate(" + (R + 150) + " -22) rotate(90)"); tu.setAttribute("transform", "translate(" + (R + 150) + " 22) rotate(90)");
     tk.setAttribute("text-anchor", "end"); tu.setAttribute("text-anchor", "start");
@@ -578,6 +594,13 @@
     count.textContent = i < 0 ? "the call" : ROMAN[i] + " / xii";
   }
   var goal = { x: 0, y: -R, a: 0, s: 1 };
+  var ptStr = [], lastN = -1, lastTip = "";
+  function drawTo(t, tp) {
+    var n = Math.max(0, Math.min(ptStr.length - 1, Math.floor(t / STEP))), tipS = tp[0].toFixed(1) + " " + tp[1].toFixed(1);
+    if (n === lastN && tipS === lastTip) return; lastN = n; lastTip = tipS;
+    var d = "M" + ptStr.slice(0, n + 1).join(" L") + " L" + tipS;
+    ln.setAttribute("d", d); gl.setAttribute("d", d);
+  }
   function update() {
     var r = sec.getBoundingClientRect(), span = Math.max(1, sec.offsetHeight - vh), p = reduce ? 1 : clamp(-r.top / span);
     /* the reading veil arrives softly with the section, and leaves the same way */
@@ -589,7 +612,7 @@
     var q = clamp(p / pz), u = q * (stops.length - 1), k0 = Math.min(stops.length - 2, Math.floor(u)), f = ease(clamp((u - k0 - .2) / .6));
     var t = Math.max(0, stops[k0] + (stops[k0 + 1] - stops[k0]) * f);
     var tp = P(t), Lt = lenAt(t), L = cum[cum.length - 1];
-    ln.style.strokeDashoffset = gl.style.strokeDashoffset = (L - Lt).toFixed(1);
+    drawTo(t, tp);
     tip.setAttribute("cx", tp[0].toFixed(1)); tip.setAttribute("cy", tp[1].toFixed(1)); ring.setAttribute("cx", tp[0].toFixed(1)); ring.setAttribute("cy", tp[1].toFixed(1));
     /* the camera rides the line, turned so the way ahead is always to the right */
     var z = ease(clamp((p - pz) / (1 - pz - .02))), c = overview();
@@ -734,7 +757,7 @@
         <p>Evolution builds the engine for a long, active life: endurance, strength, a steadier mind, and the confidence that only comes from earning a summit. Then, every year, a return to the quieter, cleaner Himalaya.</p>
         <p class="flow">The method chases flow: challenge matched to skill, so every goal you reach shows you the next one.</p>
         <div class="ctas">
-          <a class="apply" href="evolution/index.html#apply">apply for the next cohort</a>
+          <a class="apply" href="evolution/index.html#apply">ask about the next cohort</a>
           <a class="ghost-btn" href="evolution/index.html">see the full programme</a>
         </div>
       </div>
@@ -957,7 +980,7 @@
   .summit{position:relative;min-height:100svh;display:grid;align-items:center;padding:140px 0 110px}
   .summit::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 22% 50%,rgba(10,10,10,.7),transparent 75%);pointer-events:none}
   .summit .wrap{position:relative}
-  .summit__inner{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(36px,6vw,100px);align-items:center}
+  .summit__inner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(min(100%,380px),1fr);gap:clamp(36px,6vw,100px);align-items:center}
   .creed{font:800 clamp(56px,9vw,150px)/.86 var(--display);letter-spacing:-.05em;text-shadow:0 6px 40px rgba(0,0,0,.6)}
   .summit .lead{margin-top:26px;max-width:40ch;text-shadow:0 2px 20px rgba(0,0,0,.7)}
   .summit .contact{margin-top:30px;display:grid;gap:8px;color:var(--mist)}
@@ -974,30 +997,16 @@
 <section class="summit" id="apply" data-world="0.75" data-camp="summit">
   <div class="wrap summit__inner">
     <div>
-      <p class="eyebrow">summit · 7,000 m</p>
-      <h2 class="creed" style="margin-top:18px">don't die curious<span class="dot">.</span></h2>
+      <p class="eyebrow">summit · 8,848 m</p>
+      <h2 class="creed" style="margin-top:18px">every ascent starts with a conversation<span class="dot">.</span></h2>
       <p class="lead">The next Evolution cohort is forming. Tell us who you are and what you want from the mountains.</p>
-      <p class="contact mono"><span>mail@moveoutdoors.org</span><span>+91 81306 00281</span><span>dwarka, new delhi</span></p>
+      <p class="contact mono"><span>base camp · the himalaya</span></p>
     </div>
-    <form class="enquiry" id="enquiry" novalidate>
-      <label for="f-name">name</label>
-      <input id="f-name" name="name" autocomplete="name" required>
-      <label for="f-email">email</label>
-      <input id="f-email" name="email" type="email" autocomplete="email" required>
-      <label for="f-phone">phone (optional)</label>
-      <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-      <label for="f-topic">i'm writing about</label>
-      <select id="f-topic" name="topic">
-        <option value="apply">applying to the next Evolution cohort</option>
-        <option value="essentials">receiving the Evolution Essentials</option>
-        <option value="organisation">a program for my organisation</option>
-        <option value="other">something else</option>
-      </select>
-      <label for="f-msg">a few lines about you</label>
-      <textarea id="f-msg" name="message" rows="3"></textarea>
-      <button class="apply" type="submit">send</button>
-      <p class="note" id="f-note" hidden aria-live="polite"></p>
-    </form>
+    <div class="reach" role="list">
+      <a class="reach__row reach__row--wa" role="listitem" href="https://wa.me/918130600281?text=Hi%20Move%20Outdoors%2C%20I%27d%20like%20to%20talk%20about%20a%20programme." target="_blank" rel="noopener"><span class="reach__k">whatsapp</span><span class="reach__v">+91 81306 00281</span><span class="reach__go">message us <i aria-hidden="true">→</i></span></a>
+      <a class="reach__row" role="listitem" href="tel:+918130600281"><span class="reach__k">call</span><span class="reach__v">+91 81306 00281</span><span class="reach__go">call us <i aria-hidden="true">→</i></span></a>
+      <a class="reach__row" role="listitem" href="mailto:mail@moveoutdoors.org?subject=Enquiry%20from%20the%20website"><span class="reach__k">write</span><span class="reach__v">mail@moveoutdoors.org</span><span class="reach__go">email us <i aria-hidden="true">→</i></span></a>
+    </div>
   </div>
 </section>
 <!-- ============ partners & associations ============ -->
@@ -1019,7 +1028,7 @@
   <div class="wrap">
     <p class="eyebrow">partners &amp; associations</p>
     <h2 class="hl" id="partners-h">in good company<span class="dot">.</span></h2>
-    <p class="sub">The institutions, federations and races we work with, learn from and train for.</p>
+    <p class="sub">The institutions, federations, races and climbing gyms we work with, learn from and train for.</p>
     <ul class="plist">
       <li><div class="pt"><img src="img/partners/navy.webp" alt="Indian Navy crest" width="132" height="240" decoding="async"></div><span class="mono">Indian Navy</span></li>
       <li><div class="pt"><img src="img/partners/tsaf.webp" alt="Tata Steel Adventure Foundation logo" width="132" height="125" decoding="async"></div><span class="mono">Tata Steel Adventure Foundation</span></li>
@@ -1032,6 +1041,10 @@
       <li><div class="pt"><img src="img/partners/itra.webp" alt="ITRA National League logo" width="285" height="400" decoding="async"></div><span class="mono">ITRA National League</span></li>
       <li><div class="pt"><img src="img/partners/arfi.webp" alt="Adventure Racing Federation of India logo" width="367" height="185" decoding="async"></div><span class="mono">Adventure Racing Federation of India</span></li>
       <li><div class="pt"><img src="img/partners/sudraid.webp" alt="Sud Raid 2025 · World Cup Final logo" width="640" height="206" decoding="async"></div><span class="mono">Sud Raid 2025 · World Cup Final</span></li>
+      <li><div class="pt"><img src="img/partners/lmga.webp" alt="Ladakh Mountain Guide Association logo" width="155" height="155" loading="lazy" decoding="async"></div><span class="mono">Ladakh Mountain Guide Association</span></li>
+      <li><div class="pt"><img src="img/partners/climb-central.webp" alt="Climb Central India logo" width="285" height="161" loading="lazy" decoding="async"></div><span class="mono">Climb Central India</span></li>
+      <li><div class="pt"><img src="img/partners/boulder-box.webp" alt="Boulder Box logo" width="275" height="275" loading="lazy" decoding="async"></div><span class="mono">Boulder Box</span></li>
+      <li><div class="pt"><img src="img/partners/climb-city.webp" alt="Climb City logo" width="767" height="224" loading="lazy" decoding="async"></div><span class="mono">Climb City</span></li>
     </ul>
   </div>
 </section>
@@ -1116,12 +1129,12 @@
         <circle class="sm" cx="868" cy="20" r="4.5"/>
       </svg>
     </div>
-    <div class="foot__legend mono"><span><i class="b"></i>base camp &middot; dwarka, new delhi &middot; 216 m</span><span>the field &middot; the himalaya<i class="s"></i></span></div>
+    <div class="foot__legend mono"><span><i class="b"></i>base camp &middot; the himalaya</span><span>the summit<i class="s"></i></span></div>
 
     <div class="foot__reach">
       <a class="r" href="mailto:mail@moveoutdoors.org"><span class="mono">write</span><span class="v">mail@moveoutdoors.org<b>&nearr;</b></span></a>
       <a class="r" href="tel:+918130600281"><span class="mono">call</span><span class="v">+91 81306 00281<b>&nearr;</b></span></a>
-      <div class="r"><span class="mono">base camp</span><span class="v">Dwarka, New Delhi</span><span class="sub">India</span></div>
+      <div class="r"><span class="mono">base camp</span><span class="v">The Himalaya</span><span class="sub">India</span></div>
     </div>
 
     <div class="foot__top">
@@ -1137,7 +1150,7 @@
         <li><a href="journal/index.html">the journal</a></li>
         <li><a href="journal/topics/heros-journey.html">the hero&rsquo;s journey</a></li>
         <li><a href="index.html#founder">the founder</a></li>
-        <li><a href="index.html#apply">apply</a></li>
+        <li><a href="index.html#apply">get in touch</a></li>
         <li><a href="legal/index.html">legal &amp; privacy</a></li>
       </ul></div>
       <div><h4 aria-level="2">follow</h4><ul>
@@ -1148,7 +1161,7 @@
         <li><a href="https://www.facebook.com/105923127999444">facebook</a></li>
       </ul></div>
     </div>
-    <div class="foot__base mono"><span>&copy; 2026 move outdoors</span><span>made by hand in new delhi</span><a href="#" class="up" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">back to base &uarr;</a></div>
+    <div class="foot__base mono"><span>&copy; 2026 move outdoors</span><span>handcrafted in the himalaya, with&nbsp;love,&nbsp;style&nbsp;and&nbsp;passion</span><a href="#" class="up" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">back to base &uarr;</a></div>
   </div>
   <script>(function(){var f=document.currentScript.parentNode;if(!('IntersectionObserver' in window)){f.classList.add('on');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){f.classList.add('on');o.disconnect()}},{threshold:.12});o.observe(f)})();</script>
 </footer>
@@ -1169,8 +1182,8 @@
   $$("a", sheet).forEach(function (a) { a.addEventListener("click", function () { sheet.hidden = true; burger.setAttribute("aria-expanded", "false"); burger.textContent = "menu"; }); });
 
   /* altimeter ticks */
-  var ticks = $("#ticks"), TOP = 7000, BASE = 216;
-  for (var m = 1000; m <= 7000; m += 1000) {
+  var ticks = $("#ticks"), TOP = 8848, BASE = 0;
+  for (var m = 1000; m <= 8000; m += 1000) {
     var t = document.createElement("div"); t.className = "tick"; t.style.bottom = (m / TOP * 100) + "%";
     t.innerHTML = "<span>" + (m / 1000) + "k</span>"; ticks.appendChild(t);
   }
@@ -1290,9 +1303,9 @@
     if (window.MOWorld) window.MOWorld.setIntensity(parseFloat(cur.getAttribute("data-world")));
     camp.textContent = cur.getAttribute("data-camp");
 
-    /* altimeter: from Delhi's 216 m to 7,000 m at the summit */
+    /* altimeter: from sea level (home, where Evolution's training starts) to 8,848 m, the height of Everest */
     var a = BASE + (TOP - BASE) * (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
-    alt.textContent = (Math.round(a / 10) * 10).toLocaleString("en-IN");
+    alt.textContent = (TOP - a < 10 ? TOP : Math.round(a / 10) * 10).toLocaleString("en-IN");
     var f = (a / TOP * 100).toFixed(2) + "%";
     fill.style.height = f; now.style.bottom = f; read.style.bottom = desktop() ? f : "";
 
@@ -1346,18 +1359,6 @@
   });
   frame();
 
-  /* enquiry: opens the visitor's own email app with the message written out to mail@moveoutdoors.org */
-  $$("[data-topic]").forEach(function (a) { a.addEventListener("click", function () { $("#f-topic").value = a.getAttribute("data-topic"); }); });
-  $("#enquiry").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var f = e.target, note = $("#f-note"), name = $("#f-name").value.trim(), email = $("#f-email").value.trim();
-    if (!name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { note.textContent = "Please add your name and a valid email address."; note.hidden = false; return; }
-    var sel = $("#f-topic"), topic = sel.options[sel.selectedIndex].text, phone = $("#f-phone").value.trim(), msg = $("#f-msg").value.trim();
-    var body = "Name: " + name + "\nEmail: " + email + (phone ? "\nPhone: " + phone : "") + "\nWriting about: " + topic + "\n\n" + msg;
-    location.href = "mailto:mail@moveoutdoors.org?subject=" + encodeURIComponent("Enquiry: " + topic + " — " + name) + "&body=" + encodeURIComponent(body);
-    note.textContent = "Your email app should now open with your message ready to send. If it doesn't, write to mail@moveoutdoors.org.";
-    note.hidden = false;
-  });
 })();
 </script>
 </body>

@@ -1,0 +1,27 @@
+/* Move Outdoors — soft transitions.
+   No hard lines or cut-offs between sections: sections blend into each other, darker panels fade in and out,
+   and the rules that remain (lists, FAQs, footer details) fade away at both ends. */
+
+/* sections: no dividing line, the page flows from one to the next */
+.band,.partners,.foot{border-top:0!important}
+
+/* darker panels fade in from the page above (and out again where they end) */
+.partners{background:linear-gradient(180deg,rgba(12,12,12,0) 0,rgba(12,12,12,.86) clamp(110px,12vw,190px),rgba(12,12,12,.86) calc(100% - clamp(110px,12vw,190px)),rgba(12,12,12,0) 100%)!important}
+.foot{background:linear-gradient(180deg,rgba(11,11,11,0) 0,rgba(11,11,11,.84) clamp(110px,12vw,190px))!important}
+.apply-band{background:linear-gradient(180deg,rgba(10,10,10,0) 0,rgba(10,10,10,.72) clamp(110px,12vw,170px),rgba(10,10,10,.72) calc(100% - clamp(110px,12vw,170px)),rgba(10,10,10,0) 100%)!important}
+
+/* the rules that remain fade out at both ends instead of stopping hard */
+.press__list,.press__item a,.reads__list,.reads__list a,
+.foot__reach,.foot__reach .r,.foot__base,
+.feat,.tsec>header,.tlist,.tlist li,
+.prose .refs,.prose .source,.prose blockquote.pull,
+.marks li,.spec div,
+.facts,.essays article,.tri div,.inc>div,.rules div,.faq details,.route,.days li,.people article,.passes li,.clock li,.mapside .stats{
+  border-image:linear-gradient(90deg,transparent 0,var(--line,rgba(246,244,239,.12)) 16%,var(--line,rgba(246,244,239,.12)) 84%,transparent 100%) 1!important}
+
+/* homepage: the journal panel dissolves into the summit instead of stopping on a line */
+.reads{background:linear-gradient(180deg,rgba(12,12,12,.72) 0,rgba(12,12,12,.72) calc(100% - clamp(240px,26vw,420px)),rgba(12,12,12,0) 100%)!important}
+
+/* homepage: partners into the last word, a long soft dip to grey, not a band of light */
+.partners{background:linear-gradient(180deg,rgba(12,12,12,0) 0,rgba(12,12,12,.86) clamp(110px,12vw,190px),rgba(12,12,12,.86) calc(100% - clamp(240px,26vw,420px)),rgba(12,12,12,.6) 100%)!important}
+body:has(#partners) .foot{background:linear-gradient(180deg,rgba(11,11,11,.6) 0,rgba(11,11,11,.84) clamp(240px,26vw,420px))!important}

@@ -30,6 +30,7 @@
 {"@type":"Question","name":"Is there a support vehicle?","acceptedAnswer":{"@type":"Answer","text":"Yes. A backup vehicle travels behind the group every riding day with your luggage, spares, tools, fuel reserve, oxygen and a mechanic, so you ride unladen."}},
 {"@type":"Question","name":"How much does Windhorse cost?","acceptedAnswer":{"@type":"Answer","text":"The fee is set each year and shared on enquiry."}}
 ]}]}</script>
+<link rel="stylesheet" href="../css/fades.css">
 </head>
 <body class="world wh" style="--acc:#ffc349">
 <canvas id="world" aria-hidden="true"></canvas>
@@ -41,7 +42,7 @@
     <a href="../evolution/index.html">evolution</a><a href="../airborne/index.html">airborne</a><a href="../winterdance/index.html">winterdance</a><a href="../cadence/index.html">cadence</a><a href="index.html" aria-current="page">windhorse</a><a href="../journal/index.html">journal</a>
   </nav>
   <a class="back" href="../index.html">home</a>
-  <a class="apply" href="#apply">apply</a>
+  <a class="apply" href="#apply">get in touch</a>
 </header>
 
 <main>
@@ -52,7 +53,7 @@
       <p class="kick">a himalayan motorcycle odyssey · kashmir · ladakh · himachal</p>
       <h1 style="margin-top:18px">a horse that lives <span>in the wind.</span></h1>
       <p class="lede">The mountain people have ridden it for a thousand years. We gave it a motorcycle. Windhorse is a supported expedition for riders on their own machines: start in Jammu, ride Kashmir, Ladakh and the Changthang to the highest roads on Earth, and finish in Chandigarh.</p>
-      <div class="ctas"><a class="btn" href="#apply">apply for windhorse</a><a class="btn ghost" href="#wroute">ride the route</a></div>
+      <div class="ctas"><a class="btn" href="#apply">get in touch</a><a class="btn ghost" href="#wroute">ride the route</a></div>
     </div>
     <figure class="art fade"><img src="img/road.webp" srcset="img/road-720.webp 720w, img/road.webp 1050w" sizes="(max-width: 900px) 92vw, 50vw" alt="Over the handlebars of a Royal Enfield: a straight road running towards the mountains of Ladakh" width="1050" height="1400" fetchpriority="high" style="object-fit:cover;object-position:50% 60%;aspect-ratio:4/4.6"></figure>
     <div class="facts">
@@ -116,7 +117,7 @@
   <div class="wfly__pin">
     <div class="wfly__stage" aria-hidden="true">
       <div class="wfly__plane" id="wplane">
-        <svg viewBox="50 40 720 815" role="img" aria-labelledby="wmt">
+        <div class="wmap"><svg viewBox="50 40 720 815" role="img" aria-labelledby="wmt">
           <title id="wmt">A map of the Windhorse route: Jammu, Srinagar, Kargil, Leh, the Nubra Valley, Turtuk and the Siachen base, Pangong Tso, Hanle and Umling La, Tso Moriri, the Morey Plains, Lahaul, then Manali or Spiti, Kinnaur and Shimla, ending in Chandigarh</title>
           <defs>
             <radialGradient id="wbg" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#141210" stop-opacity=".92"/><stop offset=".75" stop-color="#0c0c0c" stop-opacity=".75"/><stop offset="1" stop-color="#0b0b0b" stop-opacity="0"/></radialGradient>
@@ -130,11 +131,12 @@
 <g font-family="JetBrains Mono, monospace" font-size="10" fill="rgba(246,244,239,.4)"><text x="745.7" y="45.8" text-anchor="end">N ↑</text></g>
           <path id="mfa" fill="none" stroke="rgba(246,244,239,.18)" stroke-width="1.4" stroke-dasharray="2 5" stroke-linejoin="round"/>
           <path id="mbg" fill="none" stroke="rgba(246,244,239,.3)" stroke-width="1.4" stroke-dasharray="2 5" stroke-linecap="round"/>
-          <path id="mgl" fill="none" stroke="rgba(255,160,40,.6)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" filter="url(#wglow)"/>
-          <path id="mln" fill="none" stroke="#fff2d6" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
+          <svg class="wglowl" viewBox="50 40 720 815" aria-hidden="true"><g id="mgl" fill="none" stroke="rgb(255,160,40)" opacity=".6" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"></g></svg>
+          <svg viewBox="50 40 720 815" aria-hidden="true"><g id="mln" fill="none" stroke="#fff2d6" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"></g>
           <g id="mstops"></g>
           <g id="mdot"><circle class="tipring" r="9"/><circle r="11" fill="rgba(255,195,73,.25)" filter="url(#wglow)"/><circle r="4.5" fill="#ffc349"/></g>
-        </svg>
+        </svg></div>
       </div>
     </div>
     <div class="wfly__head" id="whead">
@@ -368,11 +370,15 @@
 <section class="band apply-band" data-world="0.1" id="apply" aria-labelledby="ap">
   <div class="wrap">
     <header>
-      <p class="kick">apply</p>
+      <p class="kick">get in touch</p>
       <h2 class="sh" id="ap">push <span>the door.</span></h2>
-      <p class="lede">Five short steps. Your answers stay in this browser until you send them.</p>
+      <p class="lede">No forms. Message, call or write to us directly.</p>
     </header>
-    <form class="applyform" data-apply="windhorse" aria-label="Windhorse application"><p class="mono">Loading the form…</p></form>
+    <div class="reach" role="list">
+      <a class="reach__row reach__row--wa" role="listitem" href="https://wa.me/918130600281?text=Hi%20Move%20Outdoors%2C%20I%27d%20like%20to%20know%20about%20Windhorse." target="_blank" rel="noopener"><span class="reach__k">whatsapp</span><span class="reach__v">+91 81306 00281</span><span class="reach__go">message us <i aria-hidden="true">→</i></span></a>
+      <a class="reach__row" role="listitem" href="tel:+918130600281"><span class="reach__k">call</span><span class="reach__v">+91 81306 00281</span><span class="reach__go">call us <i aria-hidden="true">→</i></span></a>
+      <a class="reach__row" role="listitem" href="mailto:mail@moveoutdoors.org?subject=Enquiry%3A%20Windhorse"><span class="reach__k">write</span><span class="reach__v">mail@moveoutdoors.org</span><span class="reach__go">email us <i aria-hidden="true">→</i></span></a>
+    </div>
   </div>
 </section>
 
@@ -393,9 +399,9 @@
 
 <section class="band close" data-world="0.75">
   <div class="wrap">
-    <h2 class="sh">don't die <span>curious.</span></h2>
+    <h2 class="sh">ride the lungta <span>of the himalaya.</span></h2>
     <p class="lede" style="margin-top:24px">Pack light. Trust the machine. The mountains are ready when you are.</p>
-    <div class="ctas"><a class="btn" href="#apply">apply for windhorse</a><a class="btn ghost" href="../index.html">back to move outdoors</a></div>
+    <div class="ctas"><a class="btn" href="https://wa.me/918130600281?text=Hi%20Move%20Outdoors%2C%20I%27d%20like%20to%20know%20about%20Windhorse." target="_blank" rel="noopener">message us on whatsapp</a><a class="btn ghost" href="../index.html">back to move outdoors</a></div>
   </div>
 </section>
 </main>
@@ -424,12 +430,12 @@
         <circle class="sm" cx="868" cy="20" r="4.5"/>
       </svg>
     </div>
-    <div class="foot__legend mono"><span><i class="b"></i>base camp &middot; dwarka, new delhi &middot; 216 m</span><span>the field &middot; the himalaya<i class="s"></i></span></div>
+    <div class="foot__legend mono"><span><i class="b"></i>base camp &middot; the himalaya</span><span>the summit<i class="s"></i></span></div>
 
     <div class="foot__reach">
       <a class="r" href="mailto:mail@moveoutdoors.org"><span class="mono">write</span><span class="v">mail@moveoutdoors.org<b>&nearr;</b></span></a>
       <a class="r" href="tel:+918130600281"><span class="mono">call</span><span class="v">+91 81306 00281<b>&nearr;</b></span></a>
-      <div class="r"><span class="mono">base camp</span><span class="v">Dwarka, New Delhi</span><span class="sub">India</span></div>
+      <div class="r"><span class="mono">base camp</span><span class="v">The Himalaya</span><span class="sub">India</span></div>
     </div>
 
     <div class="foot__top">
@@ -445,7 +451,7 @@
         <li><a href="../journal/index.html">the journal</a></li>
         <li><a href="../journal/topics/heros-journey.html">the hero&rsquo;s journey</a></li>
         <li><a href="../index.html#founder">the founder</a></li>
-        <li><a href="../index.html#apply">apply</a></li>
+        <li><a href="../index.html#apply">get in touch</a></li>
         <li><a href="../legal/index.html">legal &amp; privacy</a></li>
       </ul></div>
       <div><h4 aria-level="2">follow</h4><ul>
@@ -456,7 +462,7 @@
         <li><a href="https://www.facebook.com/105923127999444">facebook</a></li>
       </ul></div>
     </div>
-    <div class="foot__base mono"><span>&copy; 2026 move outdoors · windhorse™</span><span>made by hand in new delhi</span><a href="#" class="up" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">back to base &uarr;</a></div>
+    <div class="foot__base mono"><span>&copy; 2026 move outdoors · windhorse™</span><span>handcrafted in the himalaya, with&nbsp;love,&nbsp;style&nbsp;and&nbsp;passion</span><a href="#" class="up" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">back to base &uarr;</a></div>
   </div>
   <script>(function(){var f=document.currentScript.parentNode;if(!('IntersectionObserver' in window)){f.classList.add('on');return}var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){f.classList.add('on');o.disconnect()}},{threshold:.12});o.observe(f)})();</script>
 </footer>
@@ -464,7 +470,6 @@
 <script src="../world.js"></script>
 <script src="../js/product.js"></script>
 <script src="../js/reveal.js"></script>
-<script src="../js/apply.js"></script>
 <script>
 {
   /* the route: [x, y, name, altitude, night (day number), kind, note] on the map */
@@ -478,7 +483,7 @@
   const altSvg = $("walt"), waBg = $("wa-bg"), waLn = $("wa-ln"), waCur = $("wa-cur");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const VB = [50, 40, 720, 815];
-  let fin = "a", R = [], cum = [], total = 1, NI = [], stopEls = [], mx = 0;
+  let fin = "a", R = [], cum = [], total = 1, NI = [], stopEls = [], mx = 0, legs = [];
   const cam = { x: 410, y: 450, s: .8, t: 22, z: -10 }, goal = { x: 410, y: 450, s: .8, t: 22, z: -10 };
   const dstr = pts => pts.map((p, i) => (i ? "L" : "M") + p[0] + " " + p[1]).join(" ");
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -490,8 +495,15 @@
     cum = [0]; for (let i = 1; i < R.length; i++) cum.push(cum[i - 1] + Math.hypot(R[i][0] - R[i - 1][0], R[i][1] - R[i - 1][1]));
     total = cum[cum.length - 1];
     NI = []; R.forEach((p, i) => { if (p[4]) NI.push(i); });
-    const d = dstr(R); [ln, gl, bgp].forEach(p => p.setAttribute("d", d)); fa.setAttribute("d", dstr(other));
-    [ln, gl].forEach(p => p.style.strokeDasharray = total + " " + total);
+    const d = dstr(R); bgp.setAttribute("d", d); fa.setAttribute("d", dstr(other));
+    /* the ridden route, one leg per line: each scroll step redraws only the leg being ridden, not the whole map */
+    ln.innerHTML = ""; gl.innerHTML = ""; legs = [];
+    for (let i = 1; i < R.length; i++) {
+      const len = cum[i] - cum[i - 1]; if (len < .01) continue;
+      const dd = `M${R[i - 1][0]} ${R[i - 1][1]} L${R[i][0]} ${R[i][1]}`, pair = [];
+      [ln, gl].forEach(g => { const q = document.createElementNS("http://www.w3.org/2000/svg", "path"); q.setAttribute("d", dd); q.style.strokeDasharray = len + " " + len; q.style.strokeDashoffset = len; q.style.visibility = "hidden"; g.appendChild(q); pair.push(q); });
+      legs.push({ s: cum[i - 1], len, els: pair, last: -1 });
+    }
     stopsG.innerHTML = ""; stopEls = []; const seen = {};
     R.forEach((p, i) => {
       const [x, y, n, a, night, k] = p;
@@ -530,7 +542,11 @@
     const f = ease(clamp((u - k0 - .25) / .5));
     const dist = cum[NI[k0]] + (cum[NI[k0 + 1]] - cum[NI[k0]]) * f;
     const [x, y, alt] = pointAt(dist);
-    [ln, gl].forEach(pth => pth.style.strokeDashoffset = total - dist);
+    for (const g of legs) {
+      const drawn = clamp(dist - g.s, 0, g.len), v = Math.round(drawn * 10) / 10;
+      if (v === g.last) continue; g.last = v;
+      g.els.forEach(q => { q.style.strokeDashoffset = (g.len - v).toFixed(1); q.style.visibility = v > .05 ? "" : "hidden"; });
+    }
     dot.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
     const zoomIn = ease(clamp(p / .06)) * (1 - ease(clamp((p - .95) / .05)));
     goal.x = 410 + (x - 410) * zoomIn; goal.y = 448 + (y - 448) * zoomIn;
