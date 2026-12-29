@@ -53,14 +53,14 @@
   var css =
     '.mo-cc{position:fixed;left:clamp(12px,3vw,32px);bottom:clamp(12px,3vw,32px);z-index:9999;max-width:400px;' +
     'background:rgba(22,22,22,.96);border:1px solid rgba(246,244,239,.16);border-radius:18px;padding:18px 20px 16px;' +
-    'color:rgba(246,244,239,.82);font:400 14px/1.55 "Manrope",system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.45);' +
+    'color:rgba(246,244,239,.82);font:400 14px/1.55 "Manrope","Manrope Fallback",system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.45);' +
     '-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transform:translateY(12px);' +
     'transition:opacity .5s cubic-bezier(.2,.7,.1,1),transform .5s cubic-bezier(.2,.7,.1,1)}' +
     '.mo-cc.on{opacity:1;transform:none}' +
     '.mo-cc p{margin:0 0 14px}' +
     '.mo-cc a{color:#ffc349;text-decoration:underline;text-underline-offset:2px}' +
     '.mo-cc .mo-cc-b{display:flex;gap:10px;flex-wrap:wrap}' +
-    '.mo-cc button{font:600 14px/1 "Manrope",system-ui,sans-serif;border-radius:999px;padding:11px 18px;cursor:pointer;' +
+    '.mo-cc button{font:600 14px/1 "Manrope","Manrope Fallback",system-ui,sans-serif;border-radius:999px;padding:11px 18px;cursor:pointer;' +
     'border:1px solid rgba(246,244,239,.28);background:transparent;color:#f6f4ef;transition:background .2s,border-color .2s}' +
     '.mo-cc button:hover{border-color:#f6f4ef}' +
     '.mo-cc button.y{background:#ffc349;border-color:#ffc349;color:#121212}' +

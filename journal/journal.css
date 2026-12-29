@@ -2,7 +2,7 @@
 :root{
   --ground:#121212; --grey:#333333; --line:rgba(246,244,239,.16);
   --paper:#f6f4ef; --mist:rgba(246,244,239,.78); --faint:rgba(246,244,239,.52); --mango:#ffc349;
-  --display:"League Spartan","Avenir Next","Futura",system-ui,sans-serif; --body:"Manrope",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --display:"League Spartan","League Spartan Fallback","Avenir Next","Futura",system-ui,sans-serif; --body:"Manrope","Manrope Fallback",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
   --gutter:clamp(20px,5vw,96px); --ease:cubic-bezier(.2,.7,.1,1);
 }
 *{box-sizing:border-box} html{color-scheme:dark;-webkit-text-size-adjust:100%}
