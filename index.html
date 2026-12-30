@@ -515,6 +515,21 @@
     "M-20 -40H20C20 -22 10 -14 0 -12C-10 -14 -20 -22 -20 -40Z M0 -12V0 M-14 0H14 M0 -44C-7 -52 -2 -58 0 -66C2 -58 7 -52 0 -44"
     ]
     ];
+  /* one frame for every scroll effect on the page: all measuring first, then all drawing,
+     so the browser lays the page out once per frame instead of once per effect */
+  window.MOScroll = window.MOScroll || (function () {
+    var jobs = [], once = [], q = 0, dirty = false;
+    function run(now) {
+      q = 0; var d = dirty, draw = [], o = once; dirty = false; once = [];
+      if (d) for (var i = 0; i < jobs.length; i++) { var w = jobs[i](); if (w) draw.push(w); }
+      for (var j = 0; j < draw.length; j++) draw[j](now);
+      for (var k = 0; k < o.length; k++) o[k](now);
+    }
+    function kick() { dirty = true; if (!q) q = requestAnimationFrame(run); }
+    addEventListener("scroll", kick, { passive: true });
+    return { add: function (f) { jobs.push(f); kick(); }, kick: kick,
+             next: function (f) { if (once.indexOf(f) < 0) once.push(f); if (!q) q = requestAnimationFrame(run); } };
+  })();
   var ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"];
   var sec = document.getElementById("journey"), svg = document.getElementById("hjsvg"), cam = document.getElementById("hjcam");
   var ln = document.getElementById("hjln"), gl = document.getElementById("hjgl"), tip = document.getElementById("hjtip"), ring = document.getElementById("hjring");
@@ -612,10 +627,16 @@
     var d = "M" + ptStr.slice(0, n + 1).join(" L") + " L" + tipS;
     ln.setAttribute("d", d); gl.setAttribute("d", d);
   }
-  function update() {
-    var r = sec.getBoundingClientRect(), span = Math.max(1, sec.offsetHeight - vh), p = reduce ? 1 : clamp(-r.top / span);
+  var lastKey = "";
+  function measure() { return { r: sec.getBoundingClientRect(), h: sec.offsetHeight }; }
+  function update(m, auto) {
+    m = m || measure();
+    var r = m.r, span = Math.max(1, m.h - vh), p = reduce ? 1 : clamp(-r.top / span);
     /* the reading veil arrives softly with the section, and leaves the same way */
     var pin = sec.firstElementChild, enter = clamp(r.top / vh), leave = clamp((r.bottom - vh) / (vh * .6));
+    /* far above or below the wheel nothing changes as you scroll, so there is nothing to redraw */
+    var key = p + "|" + enter + "|" + leave + "|" + vw + "|" + vh;
+    if (auto && key === lastKey) return; lastKey = key;
     pin.style.setProperty("--vf", enter.toFixed(3)); pin.style.setProperty("--veil", (Math.min(1 - enter * .85, leave)).toFixed(3));
     var desk = vw > 900, zs = desk ? vw / 760 : vw / 470;
     /* stops: the intro, the twelve stages, the return to the top. Hold, glide, hold. Then the pull back. */
@@ -669,14 +690,14 @@
     } else orb.setAttribute("opacity", 0);
     if (moving) kick();
   }
-  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function kick() { if (!raf) { raf = 1; MOScroll.next(frame); } }
   var lw, lh, started = false;
   function start() {
     if (started) return; started = true;
     build(); layout(); update(); frame();
-    addEventListener("scroll", update, { passive: true });
+    MOScroll.add(function () { var m = measure(); return function () { update(m, true); }; });
     lw = innerWidth; lh = innerHeight;
-    addEventListener("resize", function () { if (innerWidth !== lw || Math.abs(innerHeight - lh) > 140) { var crossed = (lw <= 900) !== (innerWidth <= 900); lw = innerWidth; lh = innerHeight; if (crossed) build(); layout(); } update(); });
+    addEventListener("resize", function () { if (innerWidth !== lw || Math.abs(innerHeight - lh) > 140) { var crossed = (lw <= 900) !== (innerWidth <= 900); lw = innerWidth; lh = innerHeight; if (crossed) build(); layout(); } update(null, false); });
   }
   /* build the wheel only as the reader approaches it, so the first screen loads light */
   var host = svg.closest("section") || svg.parentNode;
@@ -1301,36 +1322,65 @@
   /* the ascent: one frame handler for the world, altimeter, words, route and profile */
   var sections = $$("[data-world]"), alt = $("#alt"), camp = $("#camp"), fill = $("#fill"), now = $("#now"), read = $("#read");
   var ethos = $("#ethos");
-  var ticking = false;
   function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-  function frame() {
-    ticking = false;
-    var vh = innerHeight, y = scrollY, max = Math.max(1, document.documentElement.scrollHeight - vh);
+  /* one frame for every scroll effect on the page: all measuring first, then all drawing,
+     so the browser lays the page out once per frame instead of once per effect */
+  window.MOScroll = window.MOScroll || (function () {
+    var jobs = [], once = [], q = 0, dirty = false;
+    function run(now) {
+      q = 0; var d = dirty, draw = [], o = once; dirty = false; once = [];
+      if (d) for (var i = 0; i < jobs.length; i++) { var w = jobs[i](); if (w) draw.push(w); }
+      for (var j = 0; j < draw.length; j++) draw[j](now);
+      for (var k = 0; k < o.length; k++) o[k](now);
+    }
+    function kick() { dirty = true; if (!q) q = requestAnimationFrame(run); }
+    addEventListener("scroll", kick, { passive: true });
+    return { add: function (f) { jobs.push(f); kick(); }, kick: kick,
+             next: function (f) { if (once.indexOf(f) < 0) once.push(f); if (!q) q = requestAnimationFrame(run); } };
+  })();
+  /* read the page once per frame */
+  function measure() {
+    var vh = innerHeight, vw = innerWidth, y = scrollY, mid = vh * 0.5, cur = sections[0];
+    var max = Math.max(1, document.documentElement.scrollHeight - vh);
+    for (var i = 0; i < sections.length; i++) { var r = sections[i].getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) { cur = sections[i]; break; } }
+    return { vh: vh, vw: vw, y: y, max: max, cur: cur, er: ethos.getBoundingClientRect(),
+             rr: reel.getBoundingClientRect(), rh: reel.offsetHeight, yr: yearx.getBoundingClientRect(), yh: yearx.offsetHeight };
+  }
+  /* then draw, touching only what changed */
+  var was = {}, lastLit = -1;
+  function put(el, k, v) { if (was[k] !== v) { was[k] = v; el.textContent = v; } }
+  function css(el, k, prop, v) { if (was[k] !== v) { was[k] = v; el.style[prop] = v; } }
+  function frame() { draw(measure()); }
+  function draw(M) {
+    var vh = M.vh, y = M.y, max = M.max, innerWidth = M.vw, desk = M.vw > 900;
     var p = clamp(y / max);
     if (window.MOWorld) window.MOWorld.setProgress(p);
     bar.classList.toggle("solid", y > 40);
 
     /* which section owns the middle of the screen */
-    var mid = vh * 0.5, cur = sections[0];
-    for (var i = 0; i < sections.length; i++) { var r = sections[i].getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) { cur = sections[i]; break; } }
+    var cur = M.cur;
     if (window.MOWorld) window.MOWorld.setIntensity(parseFloat(cur.getAttribute("data-world")));
-    camp.textContent = cur.getAttribute("data-camp");
+    put(camp, "camp", cur.getAttribute("data-camp"));
 
     /* altimeter: from sea level (home, where Evolution's training starts) to 8,848 m, the height of Everest */
     var a = BASE + (TOP - BASE) * (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
-    alt.textContent = (TOP - a < 10 ? TOP : Math.round(a / 10) * 10).toLocaleString("en-IN");
+    put(alt, "alt", (TOP - a < 10 ? TOP : Math.round(a / 10) * 10).toLocaleString("en-IN"));
     var f = (a / TOP * 100).toFixed(2) + "%";
-    fill.style.height = f; now.style.bottom = f; read.style.bottom = desktop() ? f : "";
+    css(fill, "fh", "height", f); css(now, "nb", "bottom", f); css(read, "rb", "bottom", desk ? f : "");
 
     /* manifesto */
-    var er = ethos.getBoundingClientRect(), ep = clamp((-er.top + vh * 0.15) / (er.height - vh * 0.9));
-    var lit = reduce ? words.length : Math.round(ep * words.length * 1.08);
-    for (var w = 0; w < words.length; w++) words[w].classList.toggle("lit", w < lit);
+    var er = M.er, ep = clamp((-er.top + vh * 0.15) / (er.height - vh * 0.9));
+    var lit = Math.min(words.length, reduce ? words.length : Math.round(ep * words.length * 1.08));
+    if (lit !== lastLit) {
+      var lo = lastLit < 0 ? 0 : Math.min(lit, lastLit), hi = lastLit < 0 ? words.length : Math.max(lit, lastLit);
+      for (var w = lo; w < hi; w++) words[w].classList.toggle("lit", w < lit);
+      lastLit = lit;
+    }
 
     /* field reel */
-    var rr = reel.getBoundingClientRect();
+    var rr = M.rr;
     if (!reduce && rr.bottom > 0 && rr.top < vh) {
-      var rp = clamp(-rr.top / Math.max(1, reel.offsetHeight - vh)), roff = rp * Math.max(0, RW - innerWidth);
+      var rp = clamp(-rr.top / Math.max(1, M.rh - vh)), roff = rp * Math.max(0, RW - innerWidth);
       reelTrack.style.transform = "translate3d(" + (-roff).toFixed(1) + "px,0,0)";
       var near = 0, best = 1e9;
       for (var q = 0; q < frs.length; q++) {
@@ -1339,15 +1389,15 @@
       }
       rfill.style.width = (rp * 100).toFixed(2) + "%";
       reelHead.style.opacity = (1 - clamp((rp - 0.02) / 0.1)).toFixed(3);
-      rcount.textContent = (near + 1 < 10 ? "0" : "") + (near + 1) + " / " + frs.length;
+      put(rcount, "rc", (near + 1 < 10 ? "0" : "") + (near + 1) + " / " + frs.length);
     }
 
     /* evolution year: sideways */
-    var yr = yearx.getBoundingClientRect();
+    var yr = M.yr;
     if (yr.bottom > 0 && yr.top < vh) {
-      var yp = reduce ? 1 : clamp(-yr.top / Math.max(1, yearx.offsetHeight - vh)), yoff = reduce ? 0 : yp * Math.max(0, YW - innerWidth);
+      var yp = reduce ? 1 : clamp(-yr.top / Math.max(1, M.yh - vh)), yoff = reduce ? 0 : yp * Math.max(0, YW - innerWidth);
       if (!reduce) yearTrack.style.transform = "translate3d(" + (-yoff).toFixed(1) + "px,0,0)";
-      var ytx = reduce ? YW : yoff + innerWidth * (desktop() ? 0.6 : 0.62), Y = yAt(ytx);
+      var ytx = reduce ? YW : yoff + innerWidth * (desk ? 0.6 : 0.62), Y = yAt(ytx);
       yl.style.strokeDashoffset = (YL - Y[2]).toFixed(1);
       ytip.setAttribute("cx", Y[0].toFixed(1)); ytip.setAttribute("cy", Y[1].toFixed(1));
       var mo = Math.max(1, Math.min(12, Math.floor((ytx - yearx.X0) / yearx.span * 12) + 1)), note = "assessment & base · where you start";
@@ -1358,19 +1408,29 @@
       if (wkNow >= 40) note = "the build to the climb";
       if (wkNow >= 48) note = "the climb · a 6,000 m peak";
       if (wkNow >= 51.5) note = "the climb · then a 7,000 m peak";
-      ymonth.textContent = (mo < 10 ? "0" : "") + mo; ynote.textContent = note;
+      put(ymonth, "ym", (mo < 10 ? "0" : "") + mo); put(ynote, "yn", note);
       yfill.style.width = (yp * 100).toFixed(2) + "%";
     }
   }
-  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
-  addEventListener("scroll", onScroll, { passive: true });
+  function onScroll() { MOScroll.kick(); }
+  MOScroll.add(function () { var m = measure(); return function () { draw(m); }; });
   var lastW = innerWidth, lastH = innerHeight;
   addEventListener("resize", function () {
     /* phone toolbars resize the viewport by a few dozen pixels while scrolling: only re-lay the route for real changes */
-    if (innerWidth !== lastW || Math.abs(innerHeight - lastH) > 140) { lastW = innerWidth; lastH = innerHeight; layoutReel(); layoutYear(); }
+    if (innerWidth !== lastW || Math.abs(innerHeight - lastH) > 140) { lastW = innerWidth; lastH = innerHeight; layoutReel(); layoutYear(); was = {}; lastLit = -1; }
     onScroll();
   });
   frame();
+
+  /* looping touches (the scroll cue, the journey's rings and embers, the summit ring in the footer) rest while they
+     are out of sight and carry on when they come back, so the page does no unseen work */
+  if ("IntersectionObserver" in window) {
+    var still = document.createElement("style");
+    still.textContent = ".cue.mo-still i,.hj.mo-still .ring,.hj.mo-still .hj__embers i,.hj.mo-still .hj__panel .hint i,.foot.mo-still .foot__ridge .sm-ring{animation-play-state:paused}";
+    document.head.appendChild(still);
+    var sio = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("mo-still", !e.isIntersecting); }); });
+    $$(".cue,.hj,.foot").forEach(function (el) { sio.observe(el); });
+  }
 
 })();
 </script>

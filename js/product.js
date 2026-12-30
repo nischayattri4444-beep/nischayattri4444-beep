@@ -24,14 +24,16 @@
       for (var i = 0; i < sections.length; i++) { var r = sections[i].getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) { cur = sections[i]; break; } }
       window.MOWorld.setIntensity(cur ? parseFloat(cur.getAttribute("data-world")) : 0.18);
     }
-    if (scrim) scrim.style.opacity = (0.56 + 0.12 * clamp(y / (vh * 0.85))).toFixed(3);
-    scrubs.forEach(function (s) {
+    /* measure every figure first, then draw them, so the page is laid out once per frame */
+    var ps = scrubs.map(function (s) {
       var r = s.el.getBoundingClientRect(), p;
       if (s.mode === "pin") p = clamp(-r.top / Math.max(1, r.height - vh));
       else p = clamp((vh * 0.92 - r.top) / (vh * 0.7));
-      if (reduce) p = 1;
-      if (p !== s.last) { s.last = p; s.fn(p); }
+      return reduce ? 1 : p;
     });
+    var so = (0.56 + 0.12 * clamp(y / (vh * 0.85))).toFixed(3);
+    if (scrim && so !== scrim.__o) { scrim.__o = so; scrim.style.opacity = so; }
+    scrubs.forEach(function (s, i) { var p = ps[i]; if (p !== s.last) { s.last = p; s.fn(p); } });
   }
   addEventListener("scroll", tick, { passive: true });
   addEventListener("resize", tick);
